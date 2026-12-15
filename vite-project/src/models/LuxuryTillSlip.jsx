@@ -1,12 +1,8 @@
+
 import React from "react";
-import { QRCodeSVG } from "qrcode.react";
 import "./LuxuryTillSlip.css";
 
-/* ================================================================
-   PRESERVED BACKEND LOGIC
-   ================================================================ */
-
-export function useLuxuryTillSlipBackend({
+export default function LuxuryTillSlip({
     receiptData = {},
     settings = {},
     user = null,
@@ -126,442 +122,330 @@ export function useLuxuryTillSlipBackend({
         }
     };
 
-    return {
-        receiptDataItems,
-        total,
-        vat,
-        transactionDate,
-        formattedTransactionDate,
-        logoUrl,
-        watermarkUrl,
-        resolvedCurrencySymbol,
-        formatCurrency,
-        handleDownload,
-    };
-}
-
-/* ================================================================
-   LUXURY DIGITAL TILL SLIP
-   ================================================================ */
-
-export default function LuxuryTillSlip(props) {
-    const {
-        receiptData = {},
-        settings = {},
-        user = null,
-        qrCodeUrl = "",
-        checkoutPayloadLink = "",
-        receiptId = null,
-        voucher = null,
-        isExpired = false,
-        daysRemaining = 0,
-    } = props;
-
-    const {
-        receiptDataItems,
-        total,
-        vat,
-        formattedTransactionDate,
-        logoUrl,
-        watermarkUrl,
-        formatCurrency,
-        handleDownload,
-    } = useLuxuryTillSlipBackend(props);
-
-    /* All merchant information comes from connected data. */
-    const merchantName =
-        settings?.business_name ||
-        settings?.merchant_name ||
-        receiptData?.business_name ||
-        receiptData?.merchant_name ||
-        "";
-
-    const merchantAddress =
-        settings?.store_address ||
-        settings?.business_address ||
-        settings?.address ||
-        receiptData?.business_address ||
-        "";
-
-    const merchantPhone =
-        settings?.business_phone ||
-        settings?.phone ||
-        receiptData?.business_phone ||
-        "";
-
-    const merchantEmail =
-        settings?.business_email ||
-        settings?.email ||
-        receiptData?.business_email ||
-        "";
-
-    const website =
-        settings?.website ||
-        settings?.website_url ||
-        "";
-
-    const paymentMethod =
-        receiptData?.payment_method ||
-        receiptData?.paymentMethod ||
-        "";
-
-    const receiptNumber =
-        receiptData?.receipt_number ||
-        receiptData?.receipt_no ||
-        receiptData?.invoice_number ||
-        receiptId ||
-        "";
-
-    const subtotal =
-        receiptData?.subtotal ??
-        receiptData?.sub_total ??
-        null;
-
-    const discount =
-        receiptData?.discount ??
-        receiptData?.discount_amount ??
-        null;
-
-    const currencyTotal = formatCurrency(total);
-
-    /*
-     * Prefer the supplied QR image URL.
-     * Otherwise generate a real QR code from the checkout payload.
-     * A receipt ID alone is not treated as a checkout URL.
-     */
-    const qrPayload =
-        typeof checkoutPayloadLink === "string"
-            ? checkoutPayloadLink.trim()
-            : "";
-
-    const hasQrImage =
-        typeof qrCodeUrl === "string" &&
-        qrCodeUrl.trim().length > 0;
-
-    const hasQrPayload = qrPayload.length > 0;
+    /* ================================================================
+       DISPLAY HELPERS
+       ================================================================ */
 
     const getItemName = (item) =>
         item?.name ??
-        item?.description ??
         item?.product_name ??
-        item?.title ??
-        "Item";
+        item?.description ??
+        "—";
 
     const getItemQuantity = (item) =>
-        item?.quantity ??
-        item?.qty ??
-        1;
+        item?.quantity ?? item?.qty ?? 1;
 
     const getItemPrice = (item) =>
         item?.price ??
         item?.unit_price ??
-        item?.amount ??
         "";
 
     const getItemTotal = (item) =>
         item?.total ??
         item?.total_price ??
-        item?.line_total ??
-        item?.amount ??
+        item?.subtotal ??
         "";
 
-    const showSummaryValue = (value) =>
-        value !== null &&
-        value !== undefined &&
-        value !== "";
+    const businessAddress =
+        settings?.business_address ??
+        settings?.address ??
+        user?.business_address ??
+        user?.address ??
+        "";
+
+    const qrSource = qrCodeUrl || "";
 
     return (
-        <section className="luxury-slip-scene">
+        <div className="luxury-slip-wrapper">
+
             <article className="luxury-slip">
 
-                {/* Decorative borders and corners */}
-                <div className="luxury-slip-frame" aria-hidden="true" />
-                <div className="luxury-slip-corner luxury-slip-corner-tl" />
-                <div className="luxury-slip-corner luxury-slip-corner-tr" />
-                <div className="luxury-slip-corner luxury-slip-corner-bl" />
-                <div className="luxury-slip-corner luxury-slip-corner-br" />
+                {/* GOLD DECORATIVE FRAME */}
+                <div className="luxury-frame-top" />
+                <div className="luxury-frame-glow" />
 
-                {/* Optional subtle merchant watermark */}
+                {/* =================================================
+                    WATERMARK
+                ================================================== */}
+
                 {watermarkUrl && (
-                    <img
-                        className="luxury-slip-watermark"
-                        src={watermarkUrl}
-                        alt=""
-                        aria-hidden="true"
-                    />
+                    <div className="luxury-watermark">
+                        <img
+                            src={watermarkUrl}
+                            alt=""
+                        />
+                    </div>
                 )}
 
-                {/* Merchant crest and branding */}
-                <header className="luxury-slip-header">
-                    <div className="luxury-slip-crest">
-                        {logoUrl ? (
-                            <img
-                                src={logoUrl}
-                                alt={merchantName || "Merchant logo"}
-                                className="luxury-slip-logo"
-                            />
-                        ) : (
-                            <div
-                                className="luxury-slip-empty-crest"
-                                aria-hidden="true"
-                            >
-                                <span>✦</span>
-                            </div>
-                        )}
-                    </div>
+                <div className="luxury-slip-content">
 
-                    {merchantName && (
-                        <h2 className="luxury-slip-merchant">
-                            {merchantName}
-                        </h2>
-                    )}
+                    {/* =================================================
+                        BUSINESS BRANDING
+                    ================================================== */}
 
-                    <p className="luxury-slip-brand-caption">
-                        PREMIUM DIGITAL RECEIPT
-                    </p>
+                    <header className="luxury-header">
 
-                    <div className="luxury-slip-thank-you">
-                        Thank you for your purchase
-                    </div>
+                        <div className="luxury-logo-container">
 
-                    <div className="luxury-slip-ornament" aria-hidden="true">
-                        <span />
-                        <b>◇</b>
-                        <span />
-                    </div>
-                </header>
-
-                {/* Transaction details */}
-                <section className="luxury-slip-meta">
-                    <div>
-                        <span className="luxury-slip-label">TILL SLIP</span>
-                        <p>{formattedTransactionDate}</p>
-                    </div>
-
-                    <div className="luxury-slip-meta-right">
-                        <span className="luxury-slip-label">RECEIPT NO.</span>
-                        <p>{receiptNumber || "—"}</p>
-                    </div>
-                </section>
-
-                <div className="luxury-slip-rule" />
-
-                {/* Itemised purchases */}
-                <section className="luxury-slip-items">
-                    <div className="luxury-slip-table-head">
-                        <span>ITEM</span>
-                        <span>QTY</span>
-                        <span>PRICE</span>
-                        <span>TOTAL</span>
-                    </div>
-
-                    {receiptDataItems.length > 0 ? (
-                        receiptDataItems.map((item, index) => (
-                            <div
-                                className="luxury-slip-item"
-                                key={item?.id ?? item?.item_id ?? index}
-                            >
-                                <span className="luxury-slip-item-name">
-                                    {getItemName(item)}
-                                </span>
-
-                                <span className="luxury-slip-item-qty">
-                                    {getItemQuantity(item)}
-                                </span>
-
-                                <span className="luxury-slip-item-price">
-                                    {formatCurrency(getItemPrice(item))}
-                                </span>
-
-                                <span className="luxury-slip-item-total">
-                                    {formatCurrency(getItemTotal(item))}
-                                </span>
-                            </div>
-                        ))
-                    ) : (
-                        <div className="luxury-slip-empty-items">
-                            No items available
-                        </div>
-                    )}
-                </section>
-
-                <div className="luxury-slip-rule luxury-slip-items-bottom" />
-
-                {/* Totals */}
-                <section className="luxury-slip-totals">
-                    {showSummaryValue(subtotal) && (
-                        <div className="luxury-slip-summary-row">
-                            <span>SUBTOTAL</span>
-                            <span>{formatCurrency(subtotal)}</span>
-                        </div>
-                    )}
-
-                    {showSummaryValue(discount) && (
-                        <div className="luxury-slip-summary-row">
-                            <span>DISCOUNT</span>
-                            <span>
-                                {String(discount).trim().startsWith("-")
-                                    ? formatCurrency(discount)
-                                    : `−${formatCurrency(discount)}`}
-                            </span>
-                        </div>
-                    )}
-
-                    {showSummaryValue(vat) && (
-                        <div className="luxury-slip-summary-row">
-                            <span>VAT</span>
-                            <span>{formatCurrency(vat)}</span>
-                        </div>
-                    )}
-
-                    <div className="luxury-slip-total">
-                        <span>TOTAL</span>
-                        <strong>{currencyTotal || "—"}</strong>
-                    </div>
-                </section>
-
-                <div className="luxury-slip-ornament luxury-slip-total-ornament">
-                    <span />
-                    <b>◇</b>
-                    <span />
-                </div>
-
-                {/* Payment, QR and merchant details */}
-                <section className="luxury-slip-bottom">
-
-                    <div className="luxury-slip-payment">
-                        <span className="luxury-slip-label">
-                            PAYMENT METHOD
-                        </span>
-
-                        <p>{paymentMethod || "—"}</p>
-
-                        {receiptData?.payment_reference && (
-                            <div className="luxury-slip-small-detail">
-                                REFERENCE: {receiptData.payment_reference}
-                            </div>
-                        )}
-
-                        {receiptData?.authorization_code && (
-                            <div className="luxury-slip-small-detail">
-                                AUTH CODE: {receiptData.authorization_code}
-                            </div>
-                        )}
-
-                        {voucher && (
-                            <div className="luxury-slip-voucher">
-                                {voucher?.code || "Voucher applied"}
-                            </div>
-                        )}
-
-                        {isExpired && (
-                            <div className="luxury-slip-expiry">
-                                Voucher expired
-                            </div>
-                        )}
-
-                        {!isExpired && daysRemaining > 0 && (
-                            <div className="luxury-slip-small-detail">
-                                {daysRemaining} day
-                                {daysRemaining === 1 ? "" : "s"} remaining
-                            </div>
-                        )}
-
-                        {user?.email && (
-                            <div className="luxury-slip-small-detail">
-                                {user.email}
-                            </div>
-                        )}
-                    </div>
-
-                    <div className="luxury-slip-qr-column">
-                        <div className="luxury-slip-qr">
-                            {hasQrImage ? (
+                            {logoUrl && (
                                 <img
-                                    src={qrCodeUrl}
-                                    alt="Scan QR code"
-                                    className="luxury-slip-qr-image"
+                                    src={logoUrl}
+                                    alt="Business logo"
+                                    className="luxury-logo"
                                 />
-                            ) : hasQrPayload ? (
-                                <QRCodeSVG
-                                    value={qrPayload}
-                                    size={144}
-                                    level="H"
-                                    marginSize={2}
-                                    bgColor="#ffffff"
-                                    fgColor="#080808"
-                                    title="Scan to access receipt or checkout"
-                                    className="luxury-slip-qr-svg"
-                                />
-                            ) : (
-                                <div className="luxury-slip-qr-unavailable">
-                                    QR CODE
-                                    <span>AWAITING DATA</span>
+                            )}
+
+                        </div>
+
+                        <div className="luxury-brand-divider">
+                            <span />
+                            <i>✧</i>
+                            <span />
+                        </div>
+
+                        <div className="luxury-receipt-heading">
+                            <span className="luxury-eyebrow">
+                                PREMIUM TRANSACTION RECORD
+                            </span>
+
+                            <h2>Digital Receipt</h2>
+
+                            <p>
+                                TRANSACTION CONFIRMATION
+                            </p>
+                        </div>
+
+                    </header>
+
+                    {/* =================================================
+                        TRANSACTION INFORMATION
+                    ================================================== */}
+
+                    <section className="luxury-meta">
+
+                        <div className="luxury-meta-item">
+                            <span>DATE & TIME</span>
+                            <strong>
+                                {formattedTransactionDate}
+                            </strong>
+                        </div>
+
+                        {receiptId && (
+                            <div className="luxury-meta-item">
+                                <span>RECEIPT REFERENCE</span>
+                                <strong>{receiptId}</strong>
+                            </div>
+                        )}
+
+                    </section>
+
+                    {/* =================================================
+                        GOLD SECTION DIVIDER
+                    ================================================== */}
+
+                    <div className="luxury-section-title">
+                        <span />
+                        <h3>TRANSACTION DETAILS</h3>
+                        <span />
+                    </div>
+
+                    {/* =================================================
+                        PURCHASED ITEMS
+                    ================================================== */}
+
+                    <section className="luxury-items-section">
+
+                        <div className="luxury-items-header">
+                            <span>DESCRIPTION</span>
+                            <span>QTY</span>
+                            <span>UNIT PRICE</span>
+                            <span>AMOUNT</span>
+                        </div>
+
+                        <div className="luxury-items-list">
+
+                            {receiptDataItems.map((item, index) => (
+                                <div
+                                    className="luxury-item"
+                                    key={item?.id ?? item?.product_id ?? index}
+                                    style={{
+                                        animationDelay: `${index * 90}ms`
+                                    }}
+                                >
+
+                                    <div className="luxury-item-name">
+                                        {getItemName(item)}
+                                    </div>
+
+                                    <div className="luxury-item-quantity">
+                                        {getItemQuantity(item)}
+                                    </div>
+
+                                    <div className="luxury-item-price">
+                                        {formatCurrency(getItemPrice(item))}
+                                    </div>
+
+                                    <div className="luxury-item-total">
+                                        {formatCurrency(getItemTotal(item))}
+                                    </div>
+
+                                </div>
+                            ))}
+
+                            {receiptDataItems.length === 0 && (
+                                <div className="luxury-empty-items">
+                                    No transaction items available.
                                 </div>
                             )}
+
                         </div>
 
-                        <span className="luxury-slip-qr-caption">
-                            SCAN TO VERIFY
+                    </section>
+
+                    {/* =================================================
+                        TOTALS
+                    ================================================== */}
+
+                    <section className="luxury-totals">
+
+                        {vat !== null && vat !== "" && (
+                            <div className="luxury-total-row">
+                                <span>VAT</span>
+                                <strong>{formatCurrency(vat)}</strong>
+                            </div>
+                        )}
+
+                        <div className="luxury-grand-total">
+
+                            <div>
+                                <span>GRAND TOTAL</span>
+                                <small>FINAL TRANSACTION VALUE</small>
+                            </div>
+
+                            <strong>
+                                {formatCurrency(total)}
+                            </strong>
+
+                        </div>
+
+                    </section>
+
+                    {/* =================================================
+                        BUSINESS ADDRESS
+                        ALWAYS RETAINED IN RECEIPT LAYOUT
+                    ================================================== */}
+
+                    <section className="luxury-business-address">
+
+                        <div className="luxury-address-icon">
+                            <span>✧</span>
+                        </div>
+
+                        <div className="luxury-address-content">
+                            <span>BUSINESS ADDRESS</span>
+
+                            <p>
+                                {businessAddress || " "}
+                            </p>
+                        </div>
+
+                    </section>
+
+                    {/* =================================================
+                        QR PAYMENT PANEL
+                    ================================================== */}
+
+                    <section className="luxury-qr-section">
+
+                        <div className="luxury-qr-decoration">
+                            <span />
+                            <span />
+                        </div>
+
+                        <div className="luxury-qr-heading">
+                            <span>SECURE DIGITAL ACCESS</span>
+                            <h3>Scan & Connect</h3>
+                            <p>
+                                Access your digital transaction information.
+                            </p>
+                        </div>
+
+                        <div className="luxury-qr-frame">
+
+                            <div className="luxury-qr-inner">
+
+                                {qrSource ? (
+                                    <img
+                                        src={qrSource}
+                                        alt="Transaction QR Code"
+                                        className="luxury-qr-image"
+                                    />
+                                ) : (
+                                    <div className="luxury-qr-placeholder">
+                                        <span>QR</span>
+                                        <small>CODE UNAVAILABLE</small>
+                                    </div>
+                                )}
+
+                            </div>
+
+                            <span className="luxury-qr-corner top-left" />
+                            <span className="luxury-qr-corner top-right" />
+                            <span className="luxury-qr-corner bottom-left" />
+                            <span className="luxury-qr-corner bottom-right" />
+
+                        </div>
+
+                        <div className="luxury-qr-footer">
+                            <span />
+                            <p>POWERED BY DIGITAL TECHNOLOGY</p>
+                            <span />
+                        </div>
+
+                    </section>
+
+                    {/* =================================================
+                        RECEIPT FOOTER
+                    ================================================== */}
+
+                    <footer className="luxury-footer">
+
+                        <div className="luxury-footer-symbol">
+                            ✧
+                        </div>
+
+                        <p>
+                            THANK YOU FOR YOUR TRANSACTION
+                        </p>
+
+                        <span>
+                            A PREMIUM DIGITAL RECEIPT EXPERIENCE
                         </span>
-                        <span className="luxury-slip-qr-subcaption">
-                            YOUR PURCHASE
-                        </span>
-                    </div>
 
-                    <div className="luxury-slip-contact">
-                        {merchantAddress && (
-                            <div className="luxury-slip-contact-block">
-                                <span className="luxury-slip-contact-icon">
-                                    ◈
-                                </span>
-                                <p>{merchantAddress}</p>
-                            </div>
-                        )}
+                        <div className="luxury-footer-line" />
 
-                        {merchantPhone && (
-                            <div className="luxury-slip-contact-block">
-                                <span className="luxury-slip-contact-icon">
-                                    ☎
-                                </span>
-                                <p>{merchantPhone}</p>
-                            </div>
-                        )}
+                    </footer>
 
-                        {merchantEmail && (
-                            <div className="luxury-slip-contact-block">
-                                <span className="luxury-slip-contact-icon">
-                                    ✉
-                                </span>
-                                <p>{merchantEmail}</p>
-                            </div>
-                        )}
+                </div>
 
-                        {website && (
-                            <div className="luxury-slip-contact-block">
-                                <span className="luxury-slip-contact-icon">
-                                    ◎
-                                </span>
-                                <p>{website}</p>
-                            </div>
-                        )}
-                    </div>
-                </section>
+                <div className="luxury-frame-bottom" />
 
-                <footer className="luxury-slip-footer">
-                    <div className="luxury-slip-footer-emblem">♛</div>
-                    <p>LUXURY IS IN THE DETAILS</p>
-                </footer>
-
-                <button
-                    type="button"
-                    className="luxury-slip-download"
-                    onClick={handleDownload}
-                >
-                    <span aria-hidden="true">↓</span>
-                    DOWNLOAD RECEIPT
-                </button>
             </article>
-        </section>
+
+            {/* =====================================================
+                DOWNLOAD BUTTON
+            ====================================================== */}
+
+            <button
+                type="button"
+                className="luxury-download-button"
+                onClick={handleDownload}
+            >
+                <span className="luxury-download-icon">↓</span>
+                DOWNLOAD DIGITAL RECEIPT
+                <span className="luxury-download-shine" />
+            </button>
+
+        </div>
     );
 }

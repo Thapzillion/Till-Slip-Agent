@@ -1,742 +1,927 @@
 /* ================================================================
-   LUXURY TILL SLIP — BLACK & METALLIC GOLD
+   LUXURY TILL SLIP
+   WHITE PEARL + CHAMPAGNE GOLD
    ================================================================ */
 
-.luxury-slip-scene {
-    --luxury-black: #080808;
-    --luxury-black-soft: #101010;
-    --luxury-gold: #d4af62;
-    --luxury-gold-light: #f2d995;
+.luxury-slip-wrapper {
+    --luxury-gold: #bd9850;
+    --luxury-gold-light: #e8d4a5;
     --luxury-gold-dark: #80602b;
-    --luxury-white: #eee9df;
+    --luxury-ink: #27241f;
+    --luxury-muted: #898276;
+    --luxury-pearl: #fffefa;
 
     width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 24px 12px;
+    max-width: 540px;
+    margin: 30px auto;
+    padding: 14px;
+    font-family: "Inter", "Segoe UI", sans-serif;
     box-sizing: border-box;
-    color: var(--luxury-white);
-    font-family: "Georgia", "Times New Roman", serif;
 }
 
-.luxury-slip-scene *,
-.luxury-slip-scene *::before,
-.luxury-slip-scene *::after {
-    box-sizing: border-box;
-}
+/* ================================================================
+   RECEIPT BODY
+   ================================================================ */
 
 .luxury-slip {
     position: relative;
-    isolation: isolate;
-    overflow: hidden;
     width: 100%;
-    max-width: 660px;
-    padding: 42px 38px 30px;
-    color: var(--luxury-white);
+    overflow: hidden;
     background:
-        radial-gradient(ellipse at 50% 0%,
-            rgba(212, 175, 98, 0.065),
-            transparent 45%),
-        linear-gradient(145deg, #111 0%, #050505 45%, #0c0b09 100%);
-    border: 1px solid rgba(212, 175, 98, 0.85);
+        radial-gradient(circle at 50% 0%,
+            rgba(232, 212, 165, 0.14),
+            transparent 35%),
+        linear-gradient(145deg,
+            #ffffff 0%,
+            #fffefa 45%,
+            #faf8f1 100%);
+
+    border: 1px solid rgba(189, 152, 80, 0.65);
+    border-radius: 5px;
+
     box-shadow:
-        0 0 0 4px #090909,
-        0 0 0 5px rgba(212, 175, 98, 0.28),
-        0 22px 65px rgba(0, 0, 0, 0.38),
-        inset 0 0 45px rgba(212, 175, 98, 0.025);
+        0 25px 65px rgba(44, 35, 17, 0.12),
+        0 5px 18px rgba(189, 152, 80, 0.09),
+        inset 0 0 45px rgba(255, 255, 255, 0.9);
+
+    animation: luxuryReceiptAppear 1s cubic-bezier(.2, .8, .2, 1);
+    box-sizing: border-box;
 }
 
-/* Double metallic frame */
-
-.luxury-slip-frame {
+.luxury-slip::before {
+    content: "";
     position: absolute;
-    z-index: -1;
-    inset: 8px;
-    border: 1px solid rgba(212, 175, 98, 0.32);
+    inset: 7px;
+    border: 1px solid rgba(189, 152, 80, 0.25);
     pointer-events: none;
+    z-index: 3;
 }
 
-.luxury-slip-corner {
-    position: absolute;
-    width: 29px;
-    height: 29px;
-    border-color: var(--luxury-gold-light);
-    border-style: solid;
-    pointer-events: none;
-}
-
-.luxury-slip-corner-tl {
-    top: 0;
-    left: 0;
-    border-width: 2px 0 0 2px;
-}
-
-.luxury-slip-corner-tr {
-    top: 0;
-    right: 0;
-    border-width: 2px 2px 0 0;
-}
-
-.luxury-slip-corner-bl {
-    bottom: 0;
-    left: 0;
-    border-width: 0 0 2px 2px;
-}
-
-.luxury-slip-corner-br {
-    bottom: 0;
-    right: 0;
-    border-width: 0 2px 2px 0;
-}
-
-/* Merchant watermark */
-
-.luxury-slip-watermark {
-    position: absolute;
-    z-index: -1;
-    top: 40%;
-    left: 50%;
-    width: 58%;
-    max-height: 330px;
-    object-fit: contain;
-    transform: translate(-50%, -50%);
-    opacity: 0.045;
-    filter: grayscale(1);
-    pointer-events: none;
+.luxury-slip-content {
+    position: relative;
+    z-index: 2;
+    padding: 35px 27px 25px;
 }
 
 /* ================================================================
-   HEADER AND MERCHANT BRANDING
+   FRAME ANIMATIONS
    ================================================================ */
 
-.luxury-slip-header {
-    position: relative;
-    text-align: center;
-    padding-bottom: 23px;
-}
-
-.luxury-slip-crest {
-    width: 106px;
-    height: 106px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 18px;
-    padding: 8px;
-    border: 1px solid var(--luxury-gold);
-    outline: 1px solid rgba(212, 175, 98, 0.32);
-    outline-offset: 5px;
-    clip-path: polygon(50% 0,
-            90% 12%,
-            100% 30%,
-            100% 67%,
-            50% 100%,
-            0 67%,
-            0 30%,
-            10% 12%);
-    background: linear-gradient(145deg, #1d1910, #080808);
-}
-
-.luxury-slip-logo {
-    display: block;
+.luxury-frame-top,
+.luxury-frame-bottom {
+    position: absolute;
+    left: 0;
     width: 100%;
-    height: 100%;
+    height: 3px;
+    background: linear-gradient(90deg,
+            transparent,
+            #b38a42,
+            #f2dfa9,
+            #b38a42,
+            transparent);
+    background-size: 200% 100%;
+    animation: luxuryGoldFlow 5s linear infinite;
+    z-index: 5;
+}
+
+.luxury-frame-top {
+    top: 0;
+}
+
+.luxury-frame-bottom {
+    bottom: 0;
+}
+
+.luxury-frame-glow {
+    position: absolute;
+    top: -100px;
+    left: -100%;
+    width: 80%;
+    height: 500px;
+    background: linear-gradient(110deg,
+            transparent,
+            rgba(255, 255, 255, 0.45),
+            transparent);
+    transform: rotate(20deg);
+    animation: luxuryLightSweep 7s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ================================================================
+   WATERMARK
+   ================================================================ */
+
+.luxury-watermark {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.luxury-watermark img {
+    width: 65%;
+    max-height: 400px;
     object-fit: contain;
-    filter: drop-shadow(0 0 5px rgba(212, 175, 98, 0.2));
+    filter: grayscale(1);
 }
 
-.luxury-slip-empty-crest {
+/* ================================================================
+   HEADER
+   ================================================================ */
+
+.luxury-header {
+    text-align: center;
+}
+
+.luxury-logo-container {
+    min-height: 55px;
     display: flex;
-    align-items: center;
     justify-content: center;
-    width: 100%;
-    height: 100%;
-    color: var(--luxury-gold-light);
-    font-size: 42px;
+    align-items: center;
+    margin-bottom: 18px;
 }
 
-.luxury-slip-merchant {
-    margin: 0;
-    color: var(--luxury-gold-light);
-    font-size: clamp(25px, 5vw, 39px);
-    font-weight: 400;
-    line-height: 1.2;
-    letter-spacing: 0.19em;
-    overflow-wrap: anywhere;
-    text-transform: uppercase;
-    text-shadow: 0 0 18px rgba(212, 175, 98, 0.12);
+.luxury-logo {
+    max-width: 125px;
+    max-height: 65px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 5px rgba(189, 152, 80, 0.15));
+    animation: luxuryLogoReveal 1.2s ease both;
 }
 
-.luxury-slip-brand-caption {
-    margin: 10px 0 0;
-    color: var(--luxury-gold);
-    font-family: Arial, sans-serif;
-    font-size: 10px;
-    letter-spacing: 0.31em;
-}
-
-.luxury-slip-thank-you {
-    margin-top: 26px;
-    color: var(--luxury-gold-light);
-    font-family: "Georgia", serif;
-    font-size: clamp(19px, 3.6vw, 26px);
-    font-style: italic;
-    line-height: 1.5;
-}
-
-.luxury-slip-ornament {
+.luxury-brand-divider {
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     gap: 12px;
-    margin: 19px auto 0;
-    color: var(--luxury-gold);
+    margin: 12px auto 18px;
 }
 
-.luxury-slip-ornament span {
-    width: 28%;
+.luxury-brand-divider span {
+    width: 55px;
     height: 1px;
     background: linear-gradient(90deg,
             transparent,
-            var(--luxury-gold-dark),
             var(--luxury-gold));
 }
 
-.luxury-slip-ornament span:last-child {
+.luxury-brand-divider span:last-child {
     transform: rotate(180deg);
 }
 
-.luxury-slip-ornament b {
-    font-size: 19px;
+.luxury-brand-divider i {
+    color: var(--luxury-gold);
+    font-size: 17px;
+    font-style: normal;
+    animation: luxuryStar 4s linear infinite;
+}
+
+.luxury-eyebrow {
+    color: var(--luxury-gold-dark);
+    font-size: 9px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.luxury-receipt-heading h2 {
+    margin: 12px 0 7px;
+    color: var(--luxury-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 33px;
     font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.luxury-receipt-heading>p {
+    color: var(--luxury-muted);
+    font-size: 9px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin: 0;
 }
 
 /* ================================================================
-   TRANSACTION DETAILS
+   TRANSACTION META
    ================================================================ */
 
-.luxury-slip-meta {
+.luxury-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 23px 0;
+    margin-top: 20px;
+    border-top: 1px solid rgba(189, 152, 80, 0.23);
+    border-bottom: 1px solid rgba(189, 152, 80, 0.23);
+}
+
+.luxury-meta-item {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 16px;
-    padding: 15px 0 20px;
-    font-family: Arial, sans-serif;
+    gap: 12px;
 }
 
-.luxury-slip-meta>div {
-    min-width: 0;
+.luxury-meta-item span {
+    color: var(--luxury-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
 }
 
-.luxury-slip-meta-right {
-    text-align: right;
-}
-
-.luxury-slip-label {
-    display: block;
-    color: var(--luxury-gold);
-    font-family: Arial, sans-serif;
-    font-size: 11px;
+.luxury-meta-item strong {
+    color: var(--luxury-ink);
+    font-size: 10px;
     font-weight: 600;
-    letter-spacing: 0.12em;
-    line-height: 1.6;
-}
-
-.luxury-slip-meta p {
-    margin: 6px 0 0;
-    color: var(--luxury-white);
-    font-size: 12px;
-    line-height: 1.6;
+    text-align: right;
     overflow-wrap: anywhere;
 }
 
-.luxury-slip-rule {
-    width: 100%;
+/* ================================================================
+   SECTION TITLES
+   ================================================================ */
+
+.luxury-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 29px 0 18px;
+}
+
+.luxury-section-title span {
+    flex: 1;
     height: 1px;
     background: linear-gradient(90deg,
             transparent,
-            rgba(212, 175, 98, 0.85) 12%,
-            rgba(212, 175, 98, 0.35) 50%,
-            rgba(212, 175, 98, 0.85) 88%,
-            transparent);
+            var(--luxury-gold));
+}
+
+.luxury-section-title span:last-child {
+    transform: rotate(180deg);
+}
+
+.luxury-section-title h3 {
+    margin: 0;
+    white-space: nowrap;
+    color: var(--luxury-gold-dark);
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 800;
 }
 
 /* ================================================================
-   ITEMISED RECEIPT
+   ITEM TABLE
    ================================================================ */
 
-.luxury-slip-items {
-    padding-top: 13px;
-    font-family: Arial, sans-serif;
-}
-
-.luxury-slip-table-head,
-.luxury-slip-item {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 36px minmax(66px, auto) minmax(75px, auto);
-    align-items: start;
-    gap: 9px;
-}
-
-.luxury-slip-table-head {
-    padding: 0 0 12px;
-    color: var(--luxury-gold);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    border-bottom: 1px solid rgba(212, 175, 98, 0.3);
-}
-
-.luxury-slip-table-head span:not(:first-child),
-.luxury-slip-item-qty,
-.luxury-slip-item-price,
-.luxury-slip-item-total {
-    text-align: right;
-}
-
-.luxury-slip-item {
-    padding: 12px 0;
-    color: #e8e3da;
-    font-size: 11px;
-    line-height: 1.65;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.035);
-}
-
-.luxury-slip-item-name {
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
-
-.luxury-slip-item-qty,
-.luxury-slip-item-price,
-.luxury-slip-item-total {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    font-variant-numeric: tabular-nums;
-}
-
-.luxury-slip-item-total {
-    color: var(--luxury-white);
-}
-
-.luxury-slip-empty-items {
-    padding: 22px 0;
-    color: #a99c84;
-    font-size: 12px;
-    font-style: italic;
-    text-align: center;
-}
-
-.luxury-slip-items-bottom {
-    margin-top: 10px;
-}
-
-/* ================================================================
-   SUBTOTAL, DISCOUNT, VAT AND GRAND TOTAL
-   ================================================================ */
-
-.luxury-slip-totals {
+.luxury-items-section {
     width: 100%;
-    max-width: 320px;
-    margin: 18px 0 0 auto;
-    font-family: Arial, sans-serif;
 }
 
-.luxury-slip-summary-row {
+.luxury-items-header,
+.luxury-item {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 2.3fr) minmax(24px, 0.45fr) minmax(55px, 0.9fr) minmax(60px, 1fr);
+    gap: 7px;
+    align-items: start;
+}
+
+.luxury-items-header {
+    padding: 11px 0;
+    border-bottom: 1px solid var(--luxury-gold);
+}
+
+.luxury-items-header span {
+    color: var(--luxury-gold-dark);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.luxury-items-header span:nth-child(n+2),
+.luxury-item>div:nth-child(n+2) {
+    text-align: right;
+}
+
+.luxury-items-list {
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    padding: 6px 0;
-    color: #c9c0b2;
+    flex-direction: column;
+}
+
+.luxury-item {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(189, 152, 80, 0.14);
+    color: var(--luxury-ink);
+    font-size: 10px;
+    animation: luxuryItemReveal 0.6s ease both;
+}
+
+.luxury-item-name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.luxury-item-quantity,
+.luxury-item-price,
+.luxury-item-total {
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.luxury-item-total {
+    font-weight: 700;
+}
+
+.luxury-empty-items {
+    padding: 22px 0;
+    color: var(--luxury-muted);
+    text-align: center;
     font-size: 11px;
 }
 
-.luxury-slip-summary-row span:last-child {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
+/* ================================================================
+   TOTALS
+   ================================================================ */
+
+.luxury-totals {
+    margin-top: 22px;
 }
 
-.luxury-slip-total {
+.luxury-total-row {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    margin-top: 9px;
-    padding-top: 13px;
-    border-top: 1px solid rgba(212, 175, 98, 0.45);
+    padding: 10px 0;
+    color: var(--luxury-muted);
+    font-size: 11px;
 }
 
-.luxury-slip-total>span {
-    color: var(--luxury-white);
+.luxury-total-row strong {
+    color: var(--luxury-ink);
+}
+
+.luxury-grand-total {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    padding: 19px 15px;
+    background: linear-gradient(110deg,
+            #fbf5e8,
+            #fffdf8,
+            #f7edda);
+    border: 1px solid rgba(189, 152, 80, 0.5);
+    box-shadow: inset 0 0 18px rgba(189, 152, 80, 0.07);
+    overflow: hidden;
+}
+
+.luxury-grand-total::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.8),
+            transparent);
+    animation: luxuryTotalShine 5s ease-in-out infinite;
+}
+
+.luxury-grand-total>div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.luxury-grand-total span {
+    color: var(--luxury-gold-dark);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 900;
+}
+
+.luxury-grand-total small {
+    color: var(--luxury-muted);
+    font-size: 7px;
+    letter-spacing: 1px;
+}
+
+.luxury-grand-total>strong {
+    color: #8c682e;
     font-family: Georgia, serif;
     font-size: 20px;
-    letter-spacing: 0.07em;
-}
-
-.luxury-slip-total strong {
-    color: var(--luxury-gold-light);
-    font-family: Georgia, serif;
-    font-size: clamp(20px, 4vw, 29px);
-    font-weight: 400;
-    line-height: 1.3;
+    font-weight: 700;
     text-align: right;
     overflow-wrap: anywhere;
-    font-variant-numeric: tabular-nums;
-}
-
-.luxury-slip-total-ornament {
-    margin: 18px auto 22px;
-}
-
-.luxury-slip-total-ornament span {
-    width: 40%;
 }
 
 /* ================================================================
-   PAYMENT / QR CODE / CONTACT INFORMATION
+   BUSINESS ADDRESS
    ================================================================ */
 
-.luxury-slip-bottom {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: start;
-    gap: 16px;
-    font-family: Arial, sans-serif;
+.luxury-business-address {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-top: 27px;
+    padding: 16px 13px;
+    border: 1px solid rgba(189, 152, 80, 0.35);
+    background: rgba(255, 253, 247, 0.9);
 }
 
-.luxury-slip-payment,
-.luxury-slip-qr-column,
-.luxury-slip-contact {
+.luxury-address-icon {
+    flex-shrink: 0;
+    width: 27px;
+    height: 27px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #f5ebd6;
+    color: var(--luxury-gold-dark);
+    font-size: 16px;
+}
+
+.luxury-address-content {
     min-width: 0;
 }
 
-.luxury-slip-payment {
-    padding-right: 12px;
-    border-right: 1px solid rgba(212, 175, 98, 0.45);
+.luxury-address-content>span {
+    color: var(--luxury-gold-dark);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
 }
 
-.luxury-slip-payment>p {
-    margin: 11px 0;
-    color: var(--luxury-white);
-    font-size: 12px;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-    text-transform: uppercase;
-}
-
-.luxury-slip-small-detail {
-    margin-top: 9px;
-    color: #b9ad9b;
+.luxury-address-content p {
+    min-height: 16px;
+    margin: 6px 0 0;
+    color: var(--luxury-ink);
     font-size: 10px;
     line-height: 1.7;
     overflow-wrap: anywhere;
 }
 
-.luxury-slip-voucher,
-.luxury-slip-expiry {
-    margin-top: 10px;
-    font-size: 10px;
-    overflow-wrap: anywhere;
-}
+/* ================================================================
+   QR CODE SECTION
+   ================================================================ */
 
-.luxury-slip-voucher {
-    color: var(--luxury-gold-light);
-}
-
-.luxury-slip-expiry {
-    color: #e0b2a6;
-}
-
-.luxury-slip-qr-column {
+.luxury-qr-section {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-align: center;
+    margin-top: 29px;
+    padding: 24px 14px 20px;
+    background: linear-gradient(145deg,
+            #fffefa,
+            #f9f5e9,
+            #fffefa);
+    border: 1px solid rgba(189, 152, 80, 0.45);
+    overflow: hidden;
 }
 
-.luxury-slip-qr {
+.luxury-qr-decoration {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 3px;
     display: flex;
-    align-items: center;
+}
+
+.luxury-qr-decoration span {
+    flex: 1;
+    background: linear-gradient(90deg,
+            #aa803b,
+            #f2dba6,
+            #aa803b);
+}
+
+.luxury-qr-heading {
+    text-align: center;
+    margin-bottom: 19px;
+}
+
+.luxury-qr-heading>span {
+    color: var(--luxury-gold-dark);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.luxury-qr-heading h3 {
+    margin: 8px 0;
+    color: var(--luxury-ink);
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 400;
+}
+
+.luxury-qr-heading p {
+    margin: 0;
+    color: var(--luxury-muted);
+    font-size: 9px;
+}
+
+.luxury-qr-frame {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    display: flex;
     justify-content: center;
-    width: 156px;
-    height: 156px;
-    padding: 6px;
+    align-items: center;
+    padding: 9px;
     background: #fff;
     border: 1px solid var(--luxury-gold);
-    border-radius: 3px;
     box-shadow:
-        0 0 0 3px rgba(212, 175, 98, 0.09),
-        0 0 20px rgba(212, 175, 98, 0.07);
+        0 8px 25px rgba(189, 152, 80, 0.13),
+        0 0 0 5px rgba(189, 152, 80, 0.06);
+    box-sizing: border-box;
 }
 
-.luxury-slip-qr-image,
-.luxury-slip-qr-svg {
+.luxury-qr-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: white;
+}
+
+.luxury-qr-image {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
 
-.luxury-slip-qr-unavailable {
+.luxury-qr-placeholder {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    width: 100%;
-    height: 100%;
-    color: #40331b;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
+    gap: 7px;
+    color: var(--luxury-gold-dark);
 }
 
-.luxury-slip-qr-unavailable span {
-    font-size: 8px;
-    font-weight: 400;
+.luxury-qr-placeholder span {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
 }
 
-.luxury-slip-qr-caption {
-    margin-top: 12px;
-    color: var(--luxury-gold);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+.luxury-qr-placeholder small {
+    font-size: 7px;
+    letter-spacing: 1px;
 }
 
-.luxury-slip-qr-subcaption {
-    margin-top: 5px;
-    color: #c8c0b2;
-    font-size: 9px;
-    letter-spacing: 0.06em;
+.luxury-qr-corner {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-color: #a9803c;
+    border-style: solid;
 }
 
-.luxury-slip-contact {
-    padding-left: 12px;
-    border-left: 1px solid rgba(212, 175, 98, 0.45);
+.luxury-qr-corner.top-left {
+    top: -4px;
+    left: -4px;
+    border-width: 2px 0 0 2px;
 }
 
-.luxury-slip-contact-block {
+.luxury-qr-corner.top-right {
+    top: -4px;
+    right: -4px;
+    border-width: 2px 2px 0 0;
+}
+
+.luxury-qr-corner.bottom-left {
+    bottom: -4px;
+    left: -4px;
+    border-width: 0 0 2px 2px;
+}
+
+.luxury-qr-corner.bottom-right {
+    bottom: -4px;
+    right: -4px;
+    border-width: 0 2px 2px 0;
+}
+
+.luxury-qr-footer {
     display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    margin-bottom: 15px;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin-top: 19px;
 }
 
-.luxury-slip-contact-icon {
-    flex: 0 0 auto;
-    color: var(--luxury-gold);
-    font-size: 14px;
-    line-height: 1.4;
+.luxury-qr-footer span {
+    width: 18px;
+    height: 1px;
+    background: var(--luxury-gold);
 }
 
-.luxury-slip-contact-block p {
-    min-width: 0;
+.luxury-qr-footer p {
     margin: 0;
-    color: #cfc6b8;
-    font-size: 10px;
-    line-height: 1.75;
-    overflow-wrap: anywhere;
+    color: var(--luxury-gold-dark);
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 1px;
 }
 
 /* ================================================================
    FOOTER
    ================================================================ */
 
-.luxury-slip-footer {
-    position: relative;
-    margin-top: 28px;
-    padding: 20px 0 7px;
+.luxury-footer {
+    margin-top: 30px;
     text-align: center;
-    border-top: 1px solid rgba(212, 175, 98, 0.28);
 }
 
-.luxury-slip-footer-emblem {
-    margin-bottom: 7px;
+.luxury-footer-symbol {
     color: var(--luxury-gold);
-    font-size: 22px;
+    font-size: 23px;
+    animation: luxuryStar 5s linear infinite;
 }
 
-.luxury-slip-footer p {
-    margin: 0;
-    color: var(--luxury-gold);
-    font-size: 10px;
-    letter-spacing: 0.23em;
+.luxury-footer>p {
+    margin: 9px 0;
+    color: var(--luxury-ink);
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.luxury-footer>span {
+    color: var(--luxury-muted);
+    font-size: 7px;
+    letter-spacing: 1.5px;
+}
+
+.luxury-footer-line {
+    width: 80px;
+    height: 1px;
+    margin: 17px auto 0;
+    background: linear-gradient(90deg,
+            transparent,
+            var(--luxury-gold),
+            transparent);
 }
 
 /* ================================================================
-   DOWNLOAD CONTROL
+   DOWNLOAD BUTTON
    ================================================================ */
 
-.luxury-slip-download {
+.luxury-download-button {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     width: 100%;
-    margin-top: 22px;
-    padding: 13px 18px;
-    color: var(--luxury-gold-light);
-    background: linear-gradient(135deg, #19150d, #090909);
-    border: 1px solid rgba(212, 175, 98, 0.55);
+    min-height: 54px;
+    margin-top: 20px;
+    padding: 15px;
+    overflow: hidden;
+    border: 1px solid #a9803c;
     border-radius: 3px;
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
+    background: linear-gradient(110deg,
+            #94703b,
+            #d5b675,
+            #a57d3e);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
     cursor: pointer;
-    transition:
-        border-color 220ms ease,
-        background 220ms ease,
-        box-shadow 220ms ease,
-        transform 220ms ease;
+    box-shadow: 0 8px 22px rgba(150, 112, 51, 0.22);
+    transition: transform .3s ease, box-shadow .3s ease;
 }
 
-.luxury-slip-download>span {
-    font-size: 17px;
+.luxury-download-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 30px rgba(150, 112, 51, 0.32);
 }
 
-.luxury-slip-download:hover {
-    background: linear-gradient(135deg, #302411, #111 80%);
-    border-color: var(--luxury-gold-light);
-    box-shadow: 0 0 22px rgba(212, 175, 98, 0.13);
-    transform: translateY(-1px);
+.luxury-download-button:active {
+    transform: translateY(0);
 }
 
-.luxury-slip-download:focus-visible {
-    outline: 2px solid var(--luxury-gold-light);
-    outline-offset: 4px;
+.luxury-download-icon {
+    font-size: 19px;
+}
+
+.luxury-download-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, .3),
+            transparent);
+    transform: skewX(-25deg);
+    animation: luxuryButtonShine 4s ease-in-out infinite;
 }
 
 /* ================================================================
-   RESPONSIVE LAYOUT
+   ANIMATIONS
    ================================================================ */
 
-@media (max-width: 560px) {
-    .luxury-slip-scene {
-        padding: 12px 6px;
+@keyframes luxuryReceiptAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.985);
     }
 
-    .luxury-slip {
-        padding: 29px 17px 22px;
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes luxuryGoldFlow {
+    from {
+        background-position: 0% 50%;
     }
 
-    .luxury-slip-crest {
-        width: 82px;
-        height: 82px;
+    to {
+        background-position: 200% 50%;
+    }
+}
+
+@keyframes luxuryLightSweep {
+
+    0%,
+    35% {
+        left: -100%;
     }
 
-    .luxury-slip-brand-caption {
-        font-size: 9px;
-        letter-spacing: 0.2em;
+    65%,
+    100% {
+        left: 150%;
+    }
+}
+
+@keyframes luxuryLogoReveal {
+    from {
+        opacity: 0;
+        transform: scale(.85);
     }
 
-    .luxury-slip-meta {
-        gap: 8px;
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes luxuryStar {
+
+    0%,
+    100% {
+        opacity: .65;
+        transform: rotate(0deg);
     }
 
-    .luxury-slip-meta p {
-        font-size: 10px;
+    50% {
+        opacity: 1;
+        transform: rotate(180deg);
+    }
+}
+
+@keyframes luxuryItemReveal {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
     }
 
-    .luxury-slip-table-head,
-    .luxury-slip-item {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes luxuryTotalShine {
+
+    0%,
+    60% {
+        left: -100%;
+    }
+
+    100% {
+        left: 150%;
+    }
+}
+
+@keyframes luxuryButtonShine {
+
+    0%,
+    65% {
+        left: -100%;
+    }
+
+    100% {
+        left: 150%;
+    }
+}
+
+/* ================================================================
+   RESPONSIVE DESIGN
+   ================================================================ */
+
+@media (max-width: 480px) {
+
+    .luxury-slip-wrapper {
+        padding: 7px;
+        margin: 15px auto;
+    }
+
+    .luxury-slip-content {
+        padding: 29px 18px 22px;
+    }
+
+    .luxury-receipt-heading h2 {
+        font-size: 28px;
+    }
+
+    .luxury-eyebrow {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .luxury-items-header,
+    .luxury-item {
         grid-template-columns:
-            minmax(0, 1fr) 25px minmax(48px, auto) minmax(55px, auto);
-        gap: 5px;
+            minmax(0, 2fr) minmax(22px, .4fr) minmax(48px, .85fr) minmax(52px, .9fr);
+        gap: 4px;
     }
 
-    .luxury-slip-table-head {
+    .luxury-items-header span {
+        font-size: 7px;
+        letter-spacing: 0;
+    }
+
+    .luxury-item {
         font-size: 9px;
-        letter-spacing: 0.02em;
     }
 
-    .luxury-slip-item {
-        font-size: 10px;
+    .luxury-grand-total>strong {
+        font-size: 17px;
     }
 
-    .luxury-slip-bottom {
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 15px 10px;
+    .luxury-meta-item strong {
+        font-size: 9px;
     }
 
-    .luxury-slip-payment {
-        padding-right: 8px;
-    }
-
-    .luxury-slip-qr {
-        width: 124px;
-        height: 124px;
-    }
-
-    .luxury-slip-contact {
-        grid-column: 1 / -1;
-        padding: 16px 0 0;
-        border-top: 1px solid rgba(212, 175, 98, 0.35);
-        border-left: 0;
-    }
-
-    .luxury-slip-contact-block {
-        margin-bottom: 10px;
-    }
-
-    .luxury-slip-contact-block p {
-        font-size: 11px;
+    .luxury-qr-frame {
+        width: 155px;
+        height: 155px;
     }
 }
 
-@media (max-width: 350px) {
-    .luxury-slip {
-        padding-right: 12px;
-        padding-left: 12px;
-    }
+/* ================================================================
+   ACCESSIBILITY
+   ================================================================ */
 
-    .luxury-slip-bottom {
-        grid-template-columns: minmax(0, 1fr);
-    }
+@media (prefers-reduced-motion: reduce) {
 
-    .luxury-slip-payment {
-        padding: 0 0 14px;
-        border-right: 0;
-        border-bottom: 1px solid rgba(212, 175, 98, 0.35);
-    }
-
-    .luxury-slip-qr {
-        width: 144px;
-        height: 144px;
-    }
-
-    .luxury-slip-contact {
-        grid-column: auto;
+    .luxury-slip *,
+    .luxury-slip::before,
+    .luxury-slip::after,
+    .luxury-download-button,
+    .luxury-download-shine {
+        animation: none !important;
+        transition: none !important;
     }
 }
-
-/* Receipt printing */
 
 @media print {
-    .luxury-slip-scene {
+    .luxury-slip-wrapper {
+        margin: 0;
         padding: 0;
-        background: #fff;
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
+        max-width: 100%;
     }
 
     .luxury-slip {
-        width: 100%;
-        max-width: none;
         box-shadow: none;
         break-inside: avoid;
     }
 
-    .luxury-slip-download {
+    .luxury-download-button {
         display: none;
     }
-}
 
-@media (prefers-reduced-motion: reduce) {
-    .luxury-slip-download {
-        transition: none;
+    .luxury-frame-glow {
+        display: none;
     }
 }
