@@ -1,13 +1,40 @@
 
-import React from "react";
-import { QRCodeSVG } from "qrcode.react";
+
+import React, { useMemo } from "react";
 import "./BlackGoldTillSlip.css";
 
-/* ================================================================
-   PRESERVED BACKEND LOGIC
-   ================================================================ */
+const CURRENCY_SYMBOLS = {
+    ZAR: "R",
+    USD: "$",
+    EUR: "€",
+    GBP: "£",
+    NGN: "₦",
+    KES: "KSh",
+    GHS: "₵",
+    BWP: "P",
+    NAD: "N$",
+    SZL: "E",
+    LSL: "L",
+    INR: "₹",
+    JPY: "¥",
+    CNY: "¥",
+    AED: "د.إ",
+    AUD: "A$",
+    CAD: "C$"
+};
 
-export function useBlackGoldTillSlipBackend({
+const formatAmount = (value) => {
+    const amount = Number(value ?? 0);
+
+    return Number.isFinite(amount)
+        ? amount.toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        })
+        : "0.00";
+};
+
+const BlackGoldTillSlip = ({
     receiptData = {},
     settings = {},
     user = null,
@@ -18,589 +45,541 @@ export function useBlackGoldTillSlipBackend({
     qrCodeUrl = "",
     checkoutPayloadLink = "",
     receiptId = null,
-    onDownload,
-}) {
+    onDownload
+}) => {
 
-    /* ================================================================
-       RECEIPT DATA PROCESSING
-       ================================================================ */
+    // ------------------------------------------
+    // RECEIPT DATA
+    // ------------------------------------------
 
-    const receiptDataItems = Array.isArray(receiptData?.items)
+    const items = Array.isArray(receiptData?.items)
         ? receiptData.items
         : [];
 
-    const total =
-        receiptData?.total ??
-        receiptData?.total_amount ??
-        "";
+    const total = receiptData?.total ??
+        receiptData?.total_amount ?? 0;
 
-    const vat =
-        receiptData?.vat ??
-        receiptData?.vat_amount ??
-        null;
+    const vat = receiptData?.vat ??
+        receiptData?.vat_amount ?? 0;
 
-    const transactionDate = receiptData?.created_at
+    const createdAt = receiptData?.created_at
         ? new Date(receiptData.created_at)
         : new Date();
 
-    const formattedTransactionDate =
-        transactionDate
-            .toLocaleDateString("en-GB", {
-                day: "2-digit",
-                month: "short",
-                year: "2-digit",
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit",
-                hour12: false,
-            })
-            .replace(/,/g, "");
-
-    /* ================================================================
-       BRAND ASSET LOGIC
-       ================================================================ */
-
-    const logoUrl = settings?.logo_url || "";
+    const receiptThemeColor =
+        receiptData?.themeColor || "#D4AF37";
 
     const watermarkUrl =
         receiptData?.watermark_url ||
         settings?.watermark_url ||
-        logoUrl ||
         "";
 
-    /* ================================================================
-       CURRENCY DISPLAY LOGIC
-       ================================================================ */
-
-    const CURRENCY_SYMBOLS = {
-        ZAR: "R",
-        USD: "$",
-        GBP: "£",
-        EUR: "€",
-        NGN: "₦",
-    };
-
-    const resolvedCurrencySymbol =
-        activeCurrencySymbol ||
-        CURRENCY_SYMBOLS[
-        settings?.currency ||
-        receiptData?.currency ||
-        "ZAR"
-        ] ||
-        "";
-
-    const formatCurrency = (value) => {
-        if (value === null || value === undefined || value === "") {
-            return "";
-        }
-
-        const raw = String(value).trim();
-
-        if (resolvedCurrencySymbol && raw.startsWith(resolvedCurrencySymbol)) {
-            return raw;
-        }
-
-        const numeric = Number(raw.replace(/,/g, ""));
-
-        if (Number.isFinite(numeric)) {
-            return `${resolvedCurrencySymbol}${resolvedCurrencySymbol ? " " : ""}${numeric.toFixed(2)}`;
-        }
-
-        return `${resolvedCurrencySymbol}${resolvedCurrencySymbol ? " " : ""}${raw}`;
-    };
-
-    /* ================================================================
-       DOWNLOAD HANDLER
-       ================================================================ */
-
-    const handleDownload = (event) => {
-        if (event) {
-            event.preventDefault();
-        }
-
-        if (typeof onDownload === "function") {
-            onDownload();
-        } else {
-            console.warn(
-                "BlackGoldTillSlip: onDownload handler was not supplied."
-            );
-        }
-    };
-
-    return {
-        receiptDataItems,
-        total,
-        vat,
-        transactionDate,
-        formattedTransactionDate,
-        logoUrl,
-        watermarkUrl,
-        resolvedCurrencySymbol,
-        formatCurrency,
-        handleDownload,
-    };
-}
-
-/* ================================================================
-   BLACK GOLD LUXURY TILL SLIP
-   ================================================================ */
-
-export default function BlackGoldTillSlip({
-    receiptData = {},
-    settings = {},
-    user = null,
-    activeCurrencySymbol = "",
-    voucher = null,
-    isExpired = false,
-    daysRemaining = 0,
-    qrCodeUrl = "",
-    checkoutPayloadLink = "",
-    receiptId = null,
-    onDownload,
-}) {
-    const {
-        receiptDataItems,
-        total,
-        vat,
-        formattedTransactionDate,
-        logoUrl,
-        watermarkUrl,
-        formatCurrency,
-        handleDownload,
-    } = useBlackGoldTillSlipBackend({
-        receiptData,
-        settings,
-        user,
-        activeCurrencySymbol,
-        voucher,
-        isExpired,
-        daysRemaining,
-        qrCodeUrl,
-        checkoutPayloadLink,
-        receiptId,
-        onDownload,
-    });
-
-    /* ---------------------------------------------------------------
-       Read existing business and transaction data.
-       These are data bindings, not simulator inputs.
-       --------------------------------------------------------------- */
+    const logoUrl = settings?.logo_url || "";
 
     const businessName =
-        settings?.business_name ??
-        settings?.businessName ??
-        receiptData?.business_name ??
-        receiptData?.businessName ??
+        settings?.business_name || "OFFICIAL RECEIPT";
+
+    const storeAddress =
+        settings?.store_address || "";
+
+    const discountPercentage =
+        Number(settings?.discount_percentage || 0);
+
+    const customerEmail =
+        receiptData?.customer_email ||
+        user?.email ||
         "";
 
-    const store_address =
-        settings?.store_address ??
-        settings?.business_address ??
-        settings?.address ??
-        receiptData?.business_address ??
-        receiptData?.store_address ??
-        "";
+    const currency =
+        receiptData?.currency ||
+        settings?.currency ||
+        "ZAR";
 
-    const businessEmail =
-        settings?.business_email ??
-        settings?.email ??
-        receiptData?.business_email ??
-        receiptData?.businessEmail ??
-        user?.email ??
-        "";
+    // ------------------------------------------
+    // CURRENCY RESOLUTION
+    // ------------------------------------------
 
-    const businessPhone =
-        settings?.business_phone ??
-        settings?.phone ??
-        receiptData?.business_phone ??
-        receiptData?.businessPhone ??
-        "";
+    const resolvedCurrencySymbol =
+        activeCurrencySymbol || CURRENCY_SYMBOLS[currency] || currency;
 
-    const transactionReference =
-        receiptId ??
-        receiptData?.receipt_id ??
-        receiptData?.receipt_number ??
-        receiptData?.transaction_id ??
-        "";
+    // ------------------------------------------
+    // VOUCHER CONFIGURATION
+    // ------------------------------------------
 
-    const currencyCode =
-        settings?.currency ??
-        receiptData?.currency ??
-        "";
+    const expirationDays =
+        daysRemaining ||
+        settings?.voucher_expiration_days ||
+        30;
 
-    /* ---------------------------------------------------------------
-       QR CODE SOURCE
-       --------------------------------------------------------------- */
+    // ------------------------------------------
+    // DATE FORMATTING
+    // ------------------------------------------
 
-    const generatedQrValue =
-        checkoutPayloadLink ||
-        voucher?.claim_url ||
-        voucher?.url ||
-        voucher?.code ||
-        "";
+    const formattedDate = createdAt instanceof Date &&
+        !Number.isNaN(createdAt.getTime())
+        ? createdAt.toLocaleDateString(undefined, {
+            year: "numeric",
+            month: "long",
+            day: "2-digit"
+        })
+        : "Date unavailable";
 
-    const hasQrImage = Boolean(qrCodeUrl);
-    const hasGeneratedQr = Boolean(generatedQrValue);
-    const hasVoucher = Boolean(voucher || hasQrImage || hasGeneratedQr);
+    const formattedTime = createdAt instanceof Date &&
+        !Number.isNaN(createdAt.getTime())
+        ? createdAt.toLocaleTimeString(undefined, {
+            hour: "2-digit",
+            minute: "2-digit"
+        })
+        : "--:--";
 
-    const voucherDiscount =
-        voucher?.discount_percentage ??
-        voucher?.discount_percent ??
-        voucher?.discount ??
-        null;
+    // ------------------------------------------
+    // RECEIPT CALCULATIONS
+    // ------------------------------------------
 
-    const voucherCode = voucher?.code ?? "";
+    const calculatedSubtotal = useMemo(() => {
+        return items.reduce((sum, item) => {
+            const quantity = Number(item?.quantity ?? 1);
+            const price = Number(
+                item?.price ??
+                item?.unit_price ??
+                item?.amount ??
+                0
+            );
 
-    const voucherExpiry =
-        voucher?.expires_at ??
-        voucher?.expiry_date ??
-        null;
+            return sum + (quantity * price);
+        }, 0);
+    }, [items]);
 
-    const voucherExpired =
-        Boolean(isExpired) ||
-        (voucherExpiry &&
-            !Number.isNaN(new Date(voucherExpiry).getTime()) &&
-            new Date(voucherExpiry).getTime() < Date.now());
+    const subtotal =
+        receiptData?.subtotal ?? calculatedSubtotal;
 
-    const expiryText = voucherExpired
-        ? "VOUCHER EXPIRED"
-        : voucherExpiry
-            ? `EXPIRES ${new Date(voucherExpiry).toLocaleDateString("en-GB", {
-                day: "2-digit",
-                month: "short",
-                year: "numeric",
-            })}`
-            : daysRemaining === 0
-                ? "EXPIRES TODAY"
-                : `EXPIRES IN ${daysRemaining} ${daysRemaining === 1 ? "DAY" : "DAYS"
-                }`;
+    const formattedTotal = formatAmount(total);
+    const formattedVAT = formatAmount(vat);
+
+    // ------------------------------------------
+    // DISCOUNT DISPLAY
+    // ------------------------------------------
+
+    const hasDiscount = discountPercentage > 0;
+
+    // ------------------------------------------
+    // DOWNLOAD HANDLER
+    // ------------------------------------------
+
+    const handleDownload = () => {
+        if (typeof onDownload === "function") {
+            onDownload();
+        }
+    };
 
     return (
-        <main className="bg-slip-page">
-            <article className="bg-slip">
+        <div
+            className="blackgoldtillslip-container"
+            style={{
+                "--bg-accent": receiptThemeColor
+            }}
+        >
 
-                {/* Luxury top accent */}
-                <div className="bg-slip-topline" />
+            {/* Ambient background effects */}
+
+            <div className="bg-ambient bg-ambient-one" />
+            <div className="bg-ambient bg-ambient-two" />
+            <div className="bg-scanline" />
+
+            <div className="blackgoldtillslip-receipt">
+
+                {/* GOLDEN EDGE EFFECT */}
+
+                <div className="bg-edge-light" />
 
                 {/* HEADER */}
-                <header className="bg-slip-header">
 
-                    {logoUrl && (
-                        <div className="bg-slip-logo-wrap">
+                <header className="bg-header">
+
+                    <div className="bg-brand-section">
+
+                        {logoUrl ? (
                             <img
                                 src={logoUrl}
-                                alt="Business logo"
-                                className="bg-slip-logo"
+                                alt="Business Logo"
+                                className="bg-business-logo"
                             />
-                        </div>
-                    )}
+                        ) : (
+                            <div className="bg-logo-placeholder">
+                                <span>BG</span>
+                            </div>
+                        )}
 
-                    {businessName && (
-                        <h1 className="bg-slip-business-name">
-                            {businessName}
-                        </h1>
-                    )}
-
-                    <div className="bg-slip-heading-rule">
-                        <span />
-                        <p>OFFICIAL TRANSACTION RECEIPT</p>
-                        <span />
-                    </div>
-
-                    <div className="bg-slip-meta">
-                        <span className="bg-slip-verified">
-                            <span className="bg-slip-check">✓</span>
-                            VERIFIED TRANSACTION
-                        </span>
-
-                        <div className="bg-slip-date">
-                            <span className="bg-slip-label">
-                                TRANSACTION DATE
+                        <div className="bg-business-details">
+                            <span className="bg-overline">
+                                PREMIUM TRANSACTION SYSTEM
                             </span>
-                            <time>
-                                {formattedTransactionDate}
-                            </time>
+
+                            <h2>{businessName}</h2>
+
+                            {storeAddress && (
+                                <p>{storeAddress}</p>
+                            )}
                         </div>
+
                     </div>
+
+                    <div className="bg-status">
+                        <span className="bg-status-dot" />
+                        VERIFIED TRANSACTION
+                    </div>
+
                 </header>
 
-                {/* BUSINESS DETAILS */}
-                {(store_address || businessEmail || businessPhone) && (
-                    <section className="bg-slip-contact">
-                        {store_address && (
-                            <p>
-                                <span className="bg-slip-contact-icon">
-                                    ◇
-                                </span>
-                                {store_address}
-                            </p>
-                        )}
+                {/* HERO SECTION */}
 
-                        {businessEmail && (
-                            <p>
-                                <span className="bg-slip-contact-icon">
-                                    ✉
-                                </span>
-                                <a href={`mailto:${businessEmail}`}>
-                                    {businessEmail}
-                                </a>
-                            </p>
-                        )}
+                <section className="bg-hero">
 
-                        {businessPhone && (
-                            <p>
-                                <span className="bg-slip-contact-icon">
-                                    ☎
-                                </span>
-                                <a href={`tel:${businessPhone}`}>
-                                    {businessPhone}
-                                </a>
-                            </p>
-                        )}
-                    </section>
-                )}
-
-                {/* TRANSACTION REFERENCE */}
-                {transactionReference && (
-                    <div className="bg-slip-reference">
-                        <span>RECEIPT REFERENCE</span>
-                        <strong>{transactionReference}</strong>
-                    </div>
-                )}
-
-                {/* ITEMS */}
-                <section className="bg-slip-items">
-                    <div className="bg-slip-section-heading">
-                        <span />
-                        <h2>ITEMS PURCHASED</h2>
-                        <span />
+                    <div className="bg-hero-top">
+                        <span>TRANSACTION COMPLETE</span>
+                        <span className="bg-hero-symbol">✦</span>
                     </div>
 
-                    {receiptDataItems.length > 0 ? (
-                        <div className="bg-slip-items-list">
-                            {receiptDataItems.map((item, index) => {
-                                const quantity =
-                                    item?.quantity ??
-                                    item?.qty ??
-                                    1;
+                    <div className="bg-total-label">
+                        TOTAL AMOUNT
+                    </div>
 
-                                const itemName =
-                                    item?.name ??
-                                    item?.item_name ??
-                                    item?.description ??
-                                    item?.product_name ??
-                                    "Item";
+                    <div className="bg-total-display">
+                        <span className="bg-currency">
+                            {resolvedCurrencySymbol}
+                        </span>
 
-                                const itemDescription =
-                                    item?.description &&
-                                        item?.name &&
-                                        item.description !== item.name
-                                        ? item.description
-                                        : item?.subtitle ?? "";
+                        <span className="bg-total-value">
+                            {formattedTotal}
+                        </span>
+                    </div>
 
-                                const unitPrice =
+                    <div className="bg-hero-bottom">
+                        <span>SECURE DIGITAL RECEIPT</span>
+                        <span className="bg-gold-line" />
+                    </div>
+
+                </section>
+
+                {/* TRANSACTION INFORMATION */}
+
+                <section className="bg-information">
+
+                    <div className="bg-section-heading">
+                        <span>TRANSACTION DETAILS</span>
+                        <span className="bg-section-number">01 / INFO</span>
+                    </div>
+
+                    <div className="bg-info-grid">
+
+                        <div className="bg-info-cell">
+                            <span>DATE</span>
+                            <strong>{formattedDate}</strong>
+                        </div>
+
+                        <div className="bg-info-cell">
+                            <span>TIME</span>
+                            <strong>{formattedTime}</strong>
+                        </div>
+
+                        <div className="bg-info-cell">
+                            <span>CUSTOMER</span>
+                            <strong className="bg-email">
+                                {customerEmail || "Guest Customer"}
+                            </strong>
+                        </div>
+
+                        <div className="bg-info-cell">
+                            <span>RECEIPT NUMBER</span>
+                            <strong>
+                                {receiptId
+                                    ? String(receiptId).slice(0, 8).toUpperCase()
+                                    : "NOT AVAILABLE"}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                {/* PURCHASED ITEMS */}
+
+                <section className="bg-items-section">
+
+                    <div className="bg-section-heading">
+                        <span>PURCHASE BREAKDOWN</span>
+                        <span className="bg-section-number">
+                            {String(items.length).padStart(2, "0")} ITEMS
+                        </span>
+                    </div>
+
+                    <div className="bg-items-header">
+                        <span>DESCRIPTION</span>
+                        <span>QTY</span>
+                        <span>UNIT PRICE</span>
+                        <span>AMOUNT</span>
+                    </div>
+
+                    <div className="bg-items-list">
+
+                        {items.length > 0 ? (
+                            items.map((item, index) => {
+
+                                const quantity = Number(
+                                    item?.quantity ?? 1
+                                );
+
+                                const price = Number(
                                     item?.price ??
                                     item?.unit_price ??
                                     item?.amount ??
-                                    "";
+                                    0
+                                );
 
                                 const lineTotal =
-                                    item?.total ??
-                                    item?.line_total ??
-                                    item?.subtotal ??
-                                    (Number(unitPrice) * Number(quantity));
+                                    Number(
+                                        item?.total ??
+                                        item?.subtotal ??
+                                        quantity * price
+                                    );
 
                                 return (
                                     <div
-                                        className="bg-slip-item"
-                                        key={item?.id ?? item?.item_id ?? index}
+                                        className="bg-item-row"
+                                        key={item?.id ?? index}
                                     >
-                                        <div className="bg-slip-item-number">
-                                            {String(index + 1).padStart(2, "0")}
+
+                                        <div className="bg-item-description">
+                                            <span className="bg-item-index">
+                                                {String(index + 1).padStart(2, "0")}
+                                            </span>
+
+                                            <span className="bg-item-name">
+                                                {item?.name ||
+                                                    item?.product_name ||
+                                                    item?.description ||
+                                                    "Product"}
+                                            </span>
                                         </div>
 
-                                        <div className="bg-slip-item-info">
-                                            <div className="bg-slip-item-name">
-                                                {quantity} × {itemName}
-                                            </div>
+                                        <span className="bg-item-quantity">
+                                            {quantity}
+                                        </span>
 
-                                            {itemDescription && (
-                                                <div className="bg-slip-item-description">
-                                                    {itemDescription}
-                                                </div>
-                                            )}
-                                        </div>
+                                        <span className="bg-item-price">
+                                            {resolvedCurrencySymbol}
+                                            {formatAmount(price)}
+                                        </span>
 
-                                        <div className="bg-slip-item-price">
-                                            {formatCurrency(lineTotal)}
-                                        </div>
+                                        <strong className="bg-item-total">
+                                            {resolvedCurrencySymbol}
+                                            {formatAmount(lineTotal)}
+                                        </strong>
+
                                     </div>
                                 );
-                            })}
-                        </div>
-                    ) : (
-                        <div className="bg-slip-empty">
-                            No receipt items available.
+                            })
+                        ) : (
+                            <div className="bg-empty-items">
+                                NO PURCHASE ITEMS AVAILABLE
+                            </div>
+                        )}
+
+                    </div>
+
+                </section>
+
+                {/* FINANCIAL SUMMARY */}
+
+                <section className="bg-summary">
+
+                    <div className="bg-section-heading">
+                        <span>FINANCIAL SUMMARY</span>
+                        <span className="bg-section-number">02 / TOTAL</span>
+                    </div>
+
+                    <div className="bg-summary-row">
+                        <span>Subtotal</span>
+                        <strong>
+                            {resolvedCurrencySymbol}
+                            {formatAmount(subtotal)}
+                        </strong>
+                    </div>
+
+                    <div className="bg-summary-row">
+                        <span>VAT / TAX</span>
+                        <strong>
+                            {resolvedCurrencySymbol}
+                            {formattedVAT}
+                        </strong>
+                    </div>
+
+                    {hasDiscount && (
+                        <div className="bg-summary-row bg-discount-row">
+                            <span>
+                                DISCOUNT ({discountPercentage}%)
+                            </span>
+
+                            <strong>
+                                APPLIED
+                            </strong>
                         </div>
                     )}
-                </section>
 
-                {/* OPTIONAL VAT */}
-                {vat !== null && vat !== undefined && vat !== "" && (
-                    <div className="bg-slip-vat">
-                        <span>VAT</span>
-                        <span>{formatCurrency(vat)}</span>
-                    </div>
-                )}
+                    <div className="bg-summary-divider" />
 
-                {/* TOTAL */}
-                <section className="bg-slip-total">
-                    <div>
-                        <span className="bg-slip-total-label">
-                            TOTAL DUE
-                        </span>
+                    <div className="bg-grand-total">
+                        <span>GRAND TOTAL</span>
 
-                        <span className="bg-slip-total-caption">
-                            {currencyCode}
-                        </span>
+                        <strong>
+                            {resolvedCurrencySymbol}
+                            {formattedTotal}
+                        </strong>
                     </div>
 
-                    <strong>{formatCurrency(total)}</strong>
                 </section>
 
-                {/* VOUCHER / QR CODE */}
-                {hasVoucher && (
-                    <section className="bg-slip-voucher">
-                        <div className="bg-slip-voucher-emblem">
-                            <svg
-                                viewBox="0 0 48 48"
-                                aria-hidden="true"
-                                fill="none"
-                            >
-                                <path
-                                    d="M24 21V42M24 21H10C5 21 5 11 12 11C19 11 24 21 24 21ZM24 21H38C43 21 43 11 36 11C29 11 24 21 24 21ZM8 23H40V42H8V23Z"
-                                    stroke="currentColor"
-                                    strokeWidth="1.6"
-                                    strokeLinejoin="round"
-                                />
-                                <path
-                                    d="M24 21V8M20 12L24 7L28 12"
-                                    stroke="currentColor"
-                                    strokeWidth="1.6"
-                                    strokeLinecap="round"
-                                />
-                            </svg>
+                {/* VOUCHER SECTION */}
+
+                {voucher?.voucher_token && (
+                    <section className="bg-voucher">
+
+                        <div className="bg-voucher-glow" />
+
+                        <div className="bg-voucher-header">
+                            <span>✦ EXCLUSIVE REWARD</span>
+                            <span>GOLD MEMBER BENEFIT</span>
                         </div>
 
-                        <p className="bg-slip-voucher-overline">
-                            EXCLUSIVE CUSTOMER PRIVILEGE
-                        </p>
+                        <div className="bg-voucher-content">
 
-                        <h2 className="bg-slip-voucher-title">
-                            Your Next Reward
-                        </h2>
+                            <div>
+                                <span className="bg-voucher-label">
+                                    YOUR VOUCHER CODE
+                                </span>
 
-                        <p className="bg-slip-voucher-subtitle">
-                            A special offer, reserved for you.
-                        </p>
-
-                        {(hasQrImage || hasGeneratedQr) && (
-                            <div className="bg-slip-qr-frame">
-                                {hasQrImage ? (
-                                    <img
-                                        className="bg-slip-qr-image"
-                                        src={qrCodeUrl}
-                                        alt="Scan to access your voucher"
-                                    />
-                                ) : (
-                                    <QRCodeSVG
-                                        value={generatedQrValue}
-                                        size={210}
-                                        level="H"
-                                        marginSize={2}
-                                        bgColor="#ffffff"
-                                        fgColor="#111111"
-                                        title="Scan to access your voucher"
-                                    />
-                                )}
+                                <strong className="bg-voucher-token">
+                                    {voucher?.voucher_token}
+                                </strong>
                             </div>
-                        )}
 
-                        {voucherCode && (
-                            <div className="bg-slip-voucher-code">
-                                <span>VOUCHER CODE</span>
-                                <strong>{voucherCode}</strong>
+                            <div className="bg-voucher-expiry">
+
+                                <span>
+                                    {isExpired ? "EXPIRED" : "EXPIRES IN"}
+                                </span>
+
+                                <strong>
+                                    {isExpired
+                                        ? "UNAVAILABLE"
+                                        : `${expirationDays} DAYS`}
+                                </strong>
+
                             </div>
-                        )}
 
-                        <h3 className="bg-slip-claim-title">
-                            {voucherExpired
-                                ? "OFFER NO LONGER AVAILABLE"
-                                : "CLAIM YOUR REWARD"}
-                        </h3>
-
-                        <p className="bg-slip-voucher-description">
-                            {voucherDiscount !== null &&
-                                voucherDiscount !== undefined
-                                ? `Enjoy ${voucherDiscount}% off your next eligible purchase.`
-                                : "Scan the QR code to access your exclusive offer."}
-                        </p>
-
-                        <div
-                            className={`bg-slip-expiry ${voucherExpired
-                                ? "bg-slip-expiry--expired"
-                                : ""
-                                }`}
-                        >
-                            {expiryText}
                         </div>
+
+                        <div className="bg-voucher-footer">
+                            PRESENT THIS CODE WHEN REDEEMING YOUR REWARD
+                        </div>
+
                     </section>
                 )}
 
-                {/* FOOTER */}
-                <footer className="bg-slip-footer">
-                    <div className="bg-slip-footer-brand">
-                        <span className="bg-slip-footer-line" />
-                        <span>THANK YOU FOR YOUR BUSINESS</span>
-                        <span className="bg-slip-footer-line" />
+                {/* QR VERIFICATION */}
+
+                <section className="bg-qr-section">
+
+                    <div className="bg-qr-information">
+
+                        <span className="bg-qr-overline">
+                            DIGITAL AUTHENTICATION
+                        </span>
+
+                        <h3>VERIFY YOUR RECEIPT</h3>
+
+                        <p>
+                            Scan the verification code to access
+                            your digital transaction record.
+                        </p>
+
+                        <span className="bg-qr-security">
+                            <span className="bg-security-dot" />
+                            SECURE VERIFICATION
+                        </span>
+
                     </div>
 
-                    {transactionReference && (
-                        <p className="bg-slip-footer-reference">
-                            REF. {transactionReference}
-                        </p>
-                    )}
+                    <div className="bg-qr-frame">
 
-                    <button
-                        type="button"
-                        className="bg-slip-download"
-                        onClick={handleDownload}
-                    >
-                        <svg
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                            fill="none"
-                        >
-                            <path
-                                d="M12 3V15M7 10L12 15L17 10M4 17V21H20V17"
-                                stroke="currentColor"
-                                strokeWidth="1.6"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
+                        {qrCodeUrl ? (
+                            <img
+                                src={qrCodeUrl}
+                                alt="Receipt verification QR code"
+                                className="bg-qr-image"
                             />
-                        </svg>
+                        ) : (
+                            <div className="bg-qr-placeholder">
+                                <span>QR</span>
+                                <small>UNAVAILABLE</small>
+                            </div>
+                        )}
 
-                        <span>DOWNLOAD OFFICIAL INVOICE PDF</span>
-                    </button>
-                </footer>
+                    </div>
 
-                {/* Decorative watermark, behind the receipt content */}
+                </section>
+
+                {/* WATERMARK */}
+
                 {watermarkUrl && (
-                    <div className="bg-slip-watermark" aria-hidden="true">
-                        <img src={watermarkUrl} alt="" />
+                    <div className="bg-watermark">
+                        <img
+                            src={watermarkUrl}
+                            alt=""
+                        />
                     </div>
                 )}
-            </article>
-        </main>
+
+                {/* FOOTER */}
+
+                <footer className="bg-footer">
+
+                    <div className="bg-footer-decoration">
+                        <span />
+                        <span />
+                        <span />
+                    </div>
+
+                    <h3>THANK YOU FOR YOUR PURCHASE</h3>
+
+                    <p>
+                        EXPERIENCE EXCELLENCE. EVERY TRANSACTION.
+                    </p>
+
+                    <div className="bg-footer-bottom">
+                        <span>BLACKGOLD DIGITAL RECEIPT</span>
+                        <span>PREMIUM EDITION</span>
+                    </div>
+
+                </footer>
+
+                {/* DOWNLOAD ACTION */}
+
+                {typeof onDownload === "function" && (
+                    <button
+                        type="button"
+                        className="bg-download-button"
+                        onClick={handleDownload}
+                    >
+                        <span className="bg-download-icon">↓</span>
+                        DOWNLOAD DIGITAL RECEIPT
+                    </button>
+                )}
+
+            </div>
+
+        </div>
     );
-}
+};
+
+export default BlackGoldTillSlip;
