@@ -1,80 +1,23 @@
-import React from "react";
 
-/**
- * ================================================================
- * MATRIX TILL SLIP
- * ================================================================
- *
- * PURPOSE:
- * Pure receipt renderer.
- *
- * IMPORTANT ARCHITECTURE:
- *
- * MatrixTillSlip does NOT own editing.
- *
- * Editing is handled by:
- *
- * System A → Studio Shell / shared state
- * System B → Properties
- * System C → Receipt Canvas
- * System D → Color Grading
- *
- * MatrixTillSlip ONLY renders the receipt.
- *
- * It therefore intentionally does NOT receive:
- *
- * - designConfig
- * - selectedElement
- * - selectedElementId
- * - onSelectElement
- * - onDesignConfigChange
- * - crop functions
- * - zoom functions
- * - shape editing functions
- * - chroma-key functions
- * - color-grading functions
- * - editing state
- *
- * The receipt preview throughout the application should therefore
- * behave as a normal, non-editing receipt renderer.
- *
- * Backend/application data remains supported through:
- *
- * - receiptData
- * - settings
- * - user
- * - voucher
- * - isExpired
- * - daysRemaining
- * - qrCodeUrl
- * - checkoutPayloadLink
- * - receiptId
- * - onDownload
- * - activeCurrencySymbol
- *
- * ================================================================
- */
+import React from "react";
+import "./MatrixTillSlip.css";
 
 export default function MatrixTillSlip({
     receiptData = {},
     settings = {},
     user = null,
-
     activeCurrencySymbol = "",
-
     voucher = null,
     isExpired = false,
     daysRemaining = 0,
-
     qrCodeUrl = "",
     checkoutPayloadLink = "",
     receiptId = null,
-
     onDownload,
 }) {
 
     /* ================================================================
-       RECEIPT DATA
+       RECEIPT DATA PROCESSING
        ================================================================ */
 
     const receiptDataItems = Array.isArray(receiptData?.items)
@@ -109,49 +52,7 @@ export default function MatrixTillSlip({
             .replace(/,/g, "");
 
     /* ================================================================
-       RECEIPT DISPLAY SETTINGS
-       ================================================================ */
-
-    const primaryColor =
-        receiptData?.themeColor ||
-        "#08E3D8";
-
-    const secondaryColor =
-        "#00B8FF";
-
-    const backgroundColor =
-        "linear-gradient(180deg, #061017 0%, #03080D 100%)";
-
-    const surfaceColor =
-        "#07181E";
-
-    const textColor =
-        "#FFFFFF";
-
-    const mutedTextColor =
-        "#94A3B8";
-
-    const receiptPadding = 12;
-
-    const receiptBorderWidth = 2;
-
-    const receiptBorderRadius = 24;
-
-    const sectionSpacing = 12;
-
-    const receiptWidth = "100%";
-
-    /* ================================================================
        BRAND ASSET LOGIC
-       ================================================================
-       Logo and watermark are intentionally handled separately.
-       The logo is the small merchant mark above the business name.
-       The watermark is the faint centered mark inside the receipt.
-
-       A future watermark_url can therefore be supplied independently
-       without changing the merchant logo. Until then, the existing
-       merchant logo remains the watermark fallback so current receipts
-       keep their appearance.
        ================================================================ */
 
     const logoUrl = settings?.logo_url || "";
@@ -162,11 +63,8 @@ export default function MatrixTillSlip({
         logoUrl ||
         "";
 
-    const showLogo = true;
-    const showWatermark = true;
-
     /* ================================================================
-       CURRENCY DISPLAY
+       CURRENCY DISPLAY LOGIC
        ================================================================ */
 
     const CURRENCY_SYMBOLS = {
@@ -207,7 +105,7 @@ export default function MatrixTillSlip({
     };
 
     /* ================================================================
-       DOWNLOAD
+       DOWNLOAD HANDLER
        ================================================================ */
 
     const handleDownload = (event) => {
@@ -225,1038 +123,379 @@ export default function MatrixTillSlip({
     };
 
     /* ================================================================
-       RECEIPT VISIBILITY
-       ================================================================ */
-
-    const showVoucher = true;
-
-    const showDownloadButton = true;
-
-    /* ================================================================
-       RENDER
+       RECEIPT PRESENTATION
        ================================================================ */
 
     return (
-        <div
-            id="till-slip-capture"
-            className="matrix-till-slip-root"
-            style={{
-                width: receiptWidth,
-                padding: `${receiptPadding}px`,
-                border:
-                    `${receiptBorderWidth}px solid ${primaryColor}`,
-                borderRadius:
-                    `${receiptBorderRadius}px`,
-                background:
-                    backgroundColor,
-                color:
-                    textColor,
-                boxSizing:
-                    "border-box",
-                position:
-                    "relative",
-                overflow:
-                    "hidden",
-                boxShadow:
-                    `0 0 10px ${primaryColor}66,
-                     0 0 30px ${primaryColor}22,
-                     0 25px 60px rgba(0,0,0,0.65)`,
-            }}
-        >
+        <div className="matrix-receipt-scene">
 
-            {/* ========================================================
-                RECEIPT STYLES
-               ======================================================== */}
+            {/* MATRIX BACKGROUND */}
 
-            <style>{`
-                .matrix-till-slip-root,
-                .matrix-till-slip-root * {
-                    box-sizing: border-box;
-                }
+            <div className="matrix-background">
+                <div className="matrix-grid"></div>
+                <div className="matrix-scanline"></div>
+                <div className="matrix-glow matrix-glow-one"></div>
+                <div className="matrix-glow matrix-glow-two"></div>
 
-                .matrix-receipt-surface {
-                    width: 100%;
-                    min-height: 100%;
-                    background:
-                        linear-gradient(
-                            180deg,
-                            ${surfaceColor} 0%,
-                            #041116 48%,
-                            #030A0F 100%
-                        );
-
-                    background-image:
-                        linear-gradient(
-                            ${primaryColor}12 1px,
-                            transparent 1px
-                        ),
-                        linear-gradient(
-                            90deg,
-                            ${primaryColor}12 1px,
-                            transparent 1px
-                        );
-
-                    background-size:
-                        24px 24px;
-
-                    border:
-                        1px solid ${primaryColor}55;
-
-                    border-radius:
-                        ${Math.max(
-                8,
-                receiptBorderRadius - 6
-            )}px;
-
-                    color:
-                        ${textColor};
-
-                    padding:
-                        ${receiptPadding}px;
-
-                    font-family:
-                        "Courier New",
-                        Courier,
-                        monospace;
-
-                    position:
-                        relative;
-
-                    overflow:
-                        hidden;
-                }
-
-                .matrix-receipt-divider {
-                    height: 1px;
-                    width: 100%;
-                    margin-bottom:
-                        ${sectionSpacing}px;
-
-                    background:
-                        linear-gradient(
-                            90deg,
-                            transparent,
-                            ${primaryColor}66,
-                            ${secondaryColor}55,
-                            transparent
-                        );
-                }
-
-                .matrix-receipt-item {
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: flex-start;
-                    gap: 12px;
-
-                    padding:
-                        7px 0;
-
-                    border-bottom:
-                        1px dashed rgba(255,255,255,0.10);
-                }
-
-                .matrix-receipt-total {
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                    gap: 12px;
-
-                    margin-top:
-                        ${sectionSpacing}px;
-
-                    padding:
-                        14px;
-
-                    border:
-                        2px solid ${primaryColor};
-
-                    border-radius:
-                        16px;
-
-                    background:
-                        linear-gradient(
-                            90deg,
-                            ${primaryColor}1A,
-                            ${secondaryColor}0D
-                        );
-                }
-
-                .matrix-receipt-logo-stage,
-                .matrix-receipt-qr-stage {
-                    position: relative;
-
-                    display: inline-flex;
-
-                    align-items: center;
-                    justify-content: center;
-
-                    overflow: hidden;
-                }
-
-                .matrix-receipt-logo-stage {
-                    min-width: 52px;
-                    min-height: 52px;
-
-                    padding: 8px;
-
-                    background:
-                        rgba(255,255,255,0.035);
-                }
-
-                .matrix-receipt-qr-stage {
-                    padding: 12px;
-
-                    background:
-                        #FFFFFF;
-                }
-
-                @media print {
-
-                    .matrix-receipt-download {
-                        display: none !important;
-                    }
-
-                }
-            `}</style>
-
-            {/* ========================================================
-                AMBIENT LIGHT
-               ======================================================== */}
-
-            <div
-                aria-hidden="true"
-                style={{
-                    position: "absolute",
-                    top: "-90px",
-                    right: "-90px",
-                    width: "220px",
-                    height: "220px",
-                    borderRadius: "50%",
-                    background:
-                        `radial-gradient(
-                            circle,
-                            ${primaryColor}28,
-                            transparent 70%
-                        )`,
-                    filter:
-                        "blur(12px)",
-                    pointerEvents:
-                        "none",
-                }}
-            />
-
-            {/* ========================================================
-                RECEIPT SURFACE
-               ======================================================== */}
-
-            <div
-                className="matrix-receipt-surface"
-            >
-
-                {/* ====================================================
-                    WATERMARK
-                   ==================================================== */}
-
-                {watermarkUrl &&
-                    showWatermark && (
-
-                        <div
-                            aria-hidden="true"
+                <div className="matrix-rain" aria-hidden="true">
+                    {Array.from({ length: 16 }, (_, i) => (
+                        <span
+                            key={i}
+                            className="matrix-rain-column"
                             style={{
-                                position:
-                                    "absolute",
-                                inset:
-                                    0,
-                                pointerEvents:
-                                    "none",
-                                display:
-                                    "flex",
-                                alignItems:
-                                    "center",
-                                justifyContent:
-                                    "center",
-                                opacity:
-                                    0.035,
-                                zIndex:
-                                    0,
+                                "--column": i,
+                                "--delay": `${i * -0.73}s`,
+                                "--duration": `${5 + (i % 5)}s`,
                             }}
                         >
+                            {Array.from({ length: 12 }, (_, j) => (
+                                <span key={j}>
+                                    {["0", "1", "X", "7", "A", "F", "9", "Z"][
+                                        (i * 3 + j * 5) % 8
+                                    ]}
+                                </span>
+                            ))}
+                        </span>
+                    ))}
+                </div>
+            </div>
 
-                            <img
-                                src={
-                                    watermarkUrl
-                                }
-                                alt=""
-                                style={{
-                                    width:
-                                        150,
-                                    height:
-                                        150,
-                                    objectFit:
-                                        "contain",
-                                }}
-                            />
+            {/* RECEIPT */}
 
-                        </div>
-                    )}
+            <div className="matrix-receipt-wrapper">
 
-                {/* ====================================================
-                    RECEIPT CONTENT
-                   ==================================================== */}
+                <div className="matrix-receipt">
 
-                <div
-                    style={{
-                        position:
-                            "relative",
-                        zIndex:
-                            2,
-                    }}
-                >
+                    {/* TOP BORDER */}
 
-                    {/* ==================================================
-                        TOP METADATA
-                       ================================================== */}
+                    <div className="matrix-top-edge">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
 
-                    <div
-                        style={{
-                            display:
-                                "flex",
-                            justifyContent:
-                                "space-between",
-                            alignItems:
-                                "flex-start",
-                            gap:
-                                12,
-                            fontSize:
-                                10,
-                            color:
-                                mutedTextColor,
-                            marginBottom:
-                                sectionSpacing,
-                        }}
-                    >
+                    {/* HEADER */}
 
-                        <div
-                            style={{
-                                padding:
-                                    "3px 7px",
-                                borderRadius:
-                                    999,
-                                background:
-                                    `${primaryColor}1C`,
-                                border:
-                                    `1px solid ${primaryColor}`,
-                                color:
-                                    primaryColor,
-                                fontWeight:
-                                    900,
-                                letterSpacing:
-                                    "0.6px",
-                            }}
-                        >
-                            VERIFIED NODE
+                    <div className="matrix-header">
+
+                        <div className="matrix-header-status">
+                            <span className="matrix-live-dot"></span>
+                            <span>TRANSACTION DATA</span>
+                            <span className="matrix-status-line"></span>
                         </div>
 
-                        <div
-                            style={{
-                                textAlign:
-                                    "right",
-                                lineHeight:
-                                    1.5,
-                            }}
-                        >
-
-                            <div
-                                style={{
-                                    fontWeight:
-                                        900,
-                                    color:
-                                        "#C5CCDA",
-                                    textTransform:
-                                        "uppercase",
-                                }}
-                            >
-                                Transaction
+                        {logoUrl && (
+                            <div className="matrix-logo-container">
+                                <img
+                                    src={logoUrl}
+                                    alt="Business logo"
+                                    className="matrix-logo"
+                                />
                             </div>
+                        )}
 
-                            <div>
-                                {formattedTransactionDate}
-                            </div>
+                        <div className="matrix-receipt-title">
+                            <span className="matrix-title-bracket">[</span>
+                            <span>TRANSACTION RECEIPT</span>
+                            <span className="matrix-title-bracket">]</span>
+                        </div>
 
-                            {receiptId && (
-                                <div
-                                    style={{
-                                        marginTop:
-                                            3,
-                                        fontSize:
-                                            8,
-                                        opacity:
-                                            0.6,
-                                    }}
-                                >
-                                    #
-                                    {String(
-                                        receiptId
-                                    ).slice(
-                                        0,
-                                        8
-                                    )}
-                                </div>
-                            )}
-
+                        <div className="matrix-subtitle">
+                            DIGITAL TRANSACTION RECORD
                         </div>
 
                     </div>
 
-                    {/* ==================================================
-                        LOGO
-                       ================================================== */}
+                    {/* DIGITAL DIVIDER */}
 
-                    <div
-                        style={{
-                            display:
-                                "flex",
-                            justifyContent:
-                                "center",
-                            alignItems:
-                                "center",
-                            marginBottom:
-                                sectionSpacing,
-                        }}
-                    >
+                    <div className="matrix-divider">
+                        <span></span>
+                    </div>
 
-                        {showLogo && logoUrl ? (
+                    {/* TRANSACTION INFORMATION */}
 
-                            <div
-                                className="matrix-receipt-logo-stage"
-                                style={{
-                                    width:
-                                        92,
-                                    height:
-                                        92,
+                    <div className="matrix-section">
 
-                                    borderRadius:
-                                        14,
-                                }}
-                            >
+                        <div className="matrix-section-heading">
+                            <span className="matrix-heading-icon">▣</span>
+                            TRANSACTION INFORMATION
+                        </div>
 
-                                <img
-                                    src={
-                                        logoUrl
-                                    }
-                                    alt="Merchant Logo"
-                                    style={{
-                                        width:
-                                            "100%",
-                                        height:
-                                            "100%",
-                                        objectFit:
-                                            "contain",
-                                    }}
-                                />
+                        <div className="matrix-info-row">
+                            <span>DATE / TIME</span>
+                            <strong>{formattedTransactionDate}</strong>
+                        </div>
 
+                        {receiptId && (
+                            <div className="matrix-info-row">
+                                <span>RECEIPT ID</span>
+                                <strong>{receiptId}</strong>
                             </div>
+                        )}
 
-                        ) : (
-
-                            <div
-                                style={{
-                                    padding:
-                                        12,
-                                    color:
-                                        mutedTextColor,
-                                    border:
-                                        `1px dashed ${mutedTextColor}`,
-                                    borderRadius:
-                                        12,
-                                    fontSize:
-                                        10,
-                                }}
-                            >
-                                NO LOGO RECORDED
+                        {user?.name && (
+                            <div className="matrix-info-row">
+                                <span>CUSTOMER</span>
+                                <strong>{user.name}</strong>
                             </div>
+                        )}
 
+                        {user?.email && (
+                            <div className="matrix-info-row">
+                                <span>EMAIL</span>
+                                <strong>{user.email}</strong>
+                            </div>
                         )}
 
                     </div>
 
-                    {/* ==================================================
-                        BUSINESS INFORMATION
-                       ================================================== */}
-
-                    <div
-                        style={{
-                            textAlign:
-                                "center",
-                            marginBottom:
-                                sectionSpacing,
-                        }}
-                    >
-
-                        <strong
-                            style={{
-                                display:
-                                    "block",
-                                fontSize:
-                                    "18px",
-                                fontWeight:
-                                    900,
-                                letterSpacing:
-                                    "1px",
-                                color:
-                                    textColor,
-                                textTransform:
-                                    "uppercase",
-                            }}
-                        >
-                            {settings?.business_name ||
-                                "MY BUSINESS BRAND"}
-                        </strong>
-
-                        <div
-                            style={{
-                                width:
-                                    70,
-                                height:
-                                    2,
-                                margin:
-                                    "9px auto",
-                                borderRadius:
-                                    999,
-                                background:
-                                    `linear-gradient(
-                                        90deg,
-                                        ${primaryColor},
-                                        ${secondaryColor}
-                                    )`,
-                            }}
-                        />
-
-                        <div
-                            style={{
-                                color:
-                                    mutedTextColor,
-                                fontSize:
-                                    11,
-                                fontWeight:
-                                    700,
-                                whiteSpace:
-                                    "pre-wrap",
-                                lineHeight:
-                                    1.6,
-                            }}
-                        >
-                            {settings?.store_address ||
-                                "Outlet Physical Address Street\nKrugersdorp, South Africa"}
-                        </div>
-
-                        <div
-                            style={{
-                                marginTop:
-                                    6,
-                                color:
-                                    mutedTextColor,
-                                fontSize:
-                                    10,
-                            }}
-                        >
-                            {user?.email ||
-                                receiptData?.customer_email ||
-                                "info@merchantnode.com"}
-                        </div>
-
+                    <div className="matrix-divider">
+                        <span></span>
                     </div>
 
-                    {/* ==================================================
-                        DIVIDER
-                       ================================================== */}
+                    {/* PURCHASED ITEMS */}
 
-                    <div
-                        className="matrix-receipt-divider"
-                    />
+                    <div className="matrix-section">
 
-                    {/* ==================================================
-                        ITEMS
-                       ================================================== */}
-
-                    <div
-                        style={{
-                            marginBottom:
-                                sectionSpacing,
-                        }}
-                    >
-
-                        <div
-                            style={{
-                                fontSize:
-                                    10,
-                                textTransform:
-                                    "uppercase",
-                                letterSpacing:
-                                    1,
-                                marginBottom:
-                                    6,
-                                color:
-                                    primaryColor,
-                                fontWeight:
-                                    900,
-                            }}
-                        >
-                            Items Purchased
+                        <div className="matrix-section-heading">
+                            <span className="matrix-heading-icon">▤</span>
+                            PURCHASED ITEMS
                         </div>
 
-                        {receiptDataItems.length > 0 ? (
+                        <div className="matrix-items-header">
+                            <span>DESCRIPTION</span>
+                            <span>QTY</span>
+                            <span>AMOUNT</span>
+                        </div>
 
-                            receiptDataItems.map(
-                                (
-                                    item,
-                                    index
-                                ) => (
+                        <div className="matrix-items-list">
 
+                            {receiptDataItems.map((item, index) => {
+
+                                const itemName =
+                                    item?.name ||
+                                    item?.description ||
+                                    item?.product_name ||
+                                    "";
+
+                                const quantity =
+                                    item?.quantity ??
+                                    item?.qty ??
+                                    1;
+
+                                const itemPrice =
+                                    item?.total ??
+                                    item?.total_price ??
+                                    item?.amount ??
+                                    item?.price ??
+                                    "";
+
+                                return (
                                     <div
-                                        key={
-                                            item?.id ??
-                                            index
-                                        }
-                                        className="matrix-receipt-item"
+                                        className="matrix-item"
+                                        key={item?.id || index}
                                     >
 
-                                        <span
-                                            style={{
-                                                maxWidth:
-                                                    "75%",
-                                                color:
-                                                    textColor,
-                                                fontSize:
-                                                    11,
-                                                fontWeight:
-                                                    700,
-                                            }}
-                                        >
-                                            {item?.name ||
-                                                "Unnamed item"}
-                                        </span>
+                                        <div className="matrix-item-description">
+                                            <span className="matrix-item-index">
+                                                {String(index + 1).padStart(2, "0")}
+                                            </span>
 
-                                        <span
-                                            style={{
-                                                whiteSpace:
-                                                    "nowrap",
-                                                color:
-                                                    "#BFC1C8",
-                                                fontWeight:
-                                                    900,
-                                            }}
-                                        >
-                                            {formatCurrency(item?.price)}
-                                        </span>
-
-                                    </div>
-
-                                )
-                            )
-
-                        ) : (
-
-                            <div
-                                style={{
-                                    padding:
-                                        "12px 0",
-                                    color:
-                                        mutedTextColor,
-                                    textAlign:
-                                        "center",
-                                    fontSize:
-                                        10,
-                                }}
-                            >
-                                No transaction items
-                                recorded.
-                            </div>
-
-                        )}
-
-                        {/* ==============================================
-                            VAT
-                           ============================================== */}
-
-                        {vat !== null &&
-                            vat !== undefined && (
-
-                                <div
-                                    style={{
-                                        display:
-                                            "flex",
-                                        justifyContent:
-                                            "space-between",
-                                        marginTop:
-                                            8,
-                                        padding:
-                                            "8px 0",
-                                        color:
-                                            mutedTextColor,
-                                        fontSize:
-                                            11,
-                                    }}
-                                >
-
-                                    <span>
-                                        VAT
-                                    </span>
-
-                                    <span>
-                                        {formatCurrency(vat)}
-                                    </span>
-
-                                </div>
-
-                            )}
-
-                    </div>
-
-                    {/* ==================================================
-                        TOTAL
-                       ================================================== */}
-
-                    <div
-                        className="matrix-receipt-total"
-                    >
-
-                        <span>
-                            TOTAL DUE
-                        </span>
-
-                        <span
-                            style={{
-                                color:
-                                    primaryColor,
-                                fontWeight:
-                                    900,
-                            }}
-                        >
-                            {formatCurrency(total)}
-                        </span>
-
-                    </div>
-
-                    {/* ==================================================
-                        VOUCHER + QR
-                       ================================================== */}
-
-                    {showVoucher && (
-
-                        <div
-                            style={{
-                                marginTop:
-                                    sectionSpacing,
-                                padding:
-                                    12,
-                                border:
-                                    `2px solid ${primaryColor}`,
-                                borderRadius:
-                                    20,
-                                background:
-                                    "rgba(10,20,28,0.68)",
-                                textAlign:
-                                    "center",
-                            }}
-                        >
-
-                            <div
-                                style={{
-                                    fontSize:
-                                        9,
-                                    color:
-                                        primaryColor,
-                                    fontWeight:
-                                        900,
-                                    letterSpacing:
-                                        1,
-                                    marginBottom:
-                                        7,
-                                }}
-                            >
-                                NEXT VISIT VOUCHER
-                            </div>
-
-                            {/* ==========================================
-                                QR CODE
-                               ========================================== */}
-
-                            <div
-                                style={{
-                                    display:
-                                        "inline-flex",
-                                    alignItems:
-                                        "center",
-                                    justifyContent:
-                                        "center",
-                                    marginBottom:
-                                        7,
-                                }}
-                            >
-
-                                <div
-                                    className="matrix-receipt-qr-stage"
-                                    style={{
-                                        width:
-                                            96,
-                                        height:
-                                            96,
-                                        borderRadius:
-                                            12,
-                                    }}
-                                >
-
-                                    {qrCodeUrl ? (
-
-                                        <img
-                                            src={
-                                                qrCodeUrl
-                                            }
-                                            alt="Voucher QR Code"
-                                            style={{
-                                                width:
-                                                    "100%",
-                                                height:
-                                                    "100%",
-                                                objectFit:
-                                                    "contain",
-                                            }}
-                                        />
-
-                                    ) : (
-
-                                        <div
-                                            style={{
-                                                width:
-                                                    "100%",
-                                                height:
-                                                    "100%",
-                                                display:
-                                                    "flex",
-                                                alignItems:
-                                                    "center",
-                                                justifyContent:
-                                                    "center",
-                                                color:
-                                                    "#11161D",
-                                                background:
-                                                    "#FFFFFF",
-                                                fontSize:
-                                                    8,
-                                                textAlign:
-                                                    "center",
-                                            }}
-                                        >
-                                            QR
-                                            <br />
-                                            UNAVAILABLE
+                                            <span>{itemName}</span>
                                         </div>
 
-                                    )}
+                                        <span className="matrix-item-quantity">
+                                            {quantity}
+                                        </span>
 
+                                        <strong className="matrix-item-price">
+                                            {formatCurrency(itemPrice)}
+                                        </strong>
+
+                                    </div>
+                                );
+                            })}
+
+                            {receiptDataItems.length === 0 && (
+                                <div className="matrix-empty-items">
+                                    AWAITING TRANSACTION DATA
+                                </div>
+                            )}
+
+                        </div>
+
+                    </div>
+
+                    <div className="matrix-divider">
+                        <span></span>
+                    </div>
+
+                    {/* FINANCIAL SUMMARY */}
+
+                    <div className="matrix-section matrix-financial-section">
+
+                        <div className="matrix-section-heading">
+                            <span className="matrix-heading-icon">◈</span>
+                            FINANCIAL SUMMARY
+                        </div>
+
+                        {vat !== null && vat !== "" && (
+                            <div className="matrix-total-row">
+                                <span>VAT</span>
+                                <strong>{formatCurrency(vat)}</strong>
+                            </div>
+                        )}
+
+                        {receiptData?.discount !== undefined &&
+                            receiptData?.discount !== null &&
+                            receiptData?.discount !== "" && (
+                                <div className="matrix-total-row matrix-discount">
+                                    <span>DISCOUNT</span>
+                                    <strong>
+                                        -{formatCurrency(receiptData.discount)}
+                                    </strong>
+                                </div>
+                            )}
+
+                        <div className="matrix-grand-total">
+
+                            <div>
+                                <span>TOTAL AMOUNT</span>
+                                <small>FINAL TRANSACTION VALUE</small>
+                            </div>
+
+                            <strong>{formatCurrency(total)}</strong>
+
+                        </div>
+
+                    </div>
+
+                    {/* VOUCHER */}
+
+                    {voucher && (
+                        <>
+                            <div className="matrix-divider">
+                                <span></span>
+                            </div>
+
+                            <div className="matrix-voucher">
+
+                                <div className="matrix-section-heading">
+                                    <span className="matrix-heading-icon">◇</span>
+                                    DIGITAL VOUCHER
+                                </div>
+
+                                <div className="matrix-voucher-code">
+                                    {voucher?.code || ""}
+                                </div>
+
+                                <div className="matrix-voucher-status">
+                                    {isExpired
+                                        ? "VOUCHER EXPIRED"
+                                        : `${daysRemaining} DAYS REMAINING`}
                                 </div>
 
                             </div>
+                        </>
+                    )}
 
-                            <div
-                                style={{
-                                    fontSize:
-                                        9,
-                                    color:
-                                        "#FFFFFF",
-                                    fontWeight:
-                                        900,
-                                    letterSpacing:
-                                        1,
-                                    marginBottom:
-                                        4,
-                                }}
-                            >
-                                CLAIM DISCOUNT
+                    {/* QR CODE */}
+
+                    {(qrCodeUrl || checkoutPayloadLink) && (
+                        <>
+                            <div className="matrix-divider">
+                                <span></span>
                             </div>
 
-                            <div
-                                style={{
-                                    fontSize:
-                                        10,
-                                    color:
-                                        mutedTextColor,
-                                    lineHeight:
-                                        1.6,
-                                }}
-                            >
-                                Scan to instantly
-                                claim your{" "}
+                            <div className="matrix-qr-section">
 
-                                <strong
-                                    style={{
-                                        color:
-                                            primaryColor,
-                                    }}
-                                >
-                                    {settings?.discount_percentage ??
-                                        10}
-                                    % discount
-                                </strong>
+                                <div className="matrix-section-heading">
+                                    <span className="matrix-heading-icon">▦</span>
+                                    DIGITAL VERIFICATION
+                                </div>
 
-                                {" "}and maintain
-                                your customer balance.
-                            </div>
+                                {qrCodeUrl && (
+                                    <div className="matrix-qr-frame">
+                                        <img
+                                            src={qrCodeUrl}
+                                            alt="Receipt verification QR code"
+                                        />
+                                    </div>
+                                )}
 
-                            <div
-                                style={{
-                                    marginTop:
-                                        9,
-                                    paddingTop:
-                                        8,
-                                    borderTop:
-                                        "1px dashed rgba(255,255,255,0.10)",
-                                    fontSize:
-                                        9,
-                                    color:
-                                        mutedTextColor,
-                                }}
-                            >
-
-                                {isExpired ? (
-                                    <>
-                                        VOUCHER STATUS:{" "}
-
-                                        <span
-                                            style={{
-                                                color:
-                                                    "#EF4444",
-                                            }}
-                                        >
-                                            EXPIRED
-                                        </span>
-                                    </>
-                                ) : (
-                                    <>
-                                        EXPIRES IN:{" "}
-
-                                        <span
-                                            style={{
-                                                color:
-                                                    primaryColor,
-                                            }}
-                                        >
-                                            {daysRemaining ||
-                                                settings?.voucher_expiration_days ||
-                                                30}{" "}
-                                            DAYS
-                                        </span>
-                                    </>
+                                {checkoutPayloadLink && (
+                                    <a
+                                        href={checkoutPayloadLink}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="matrix-verification-link"
+                                    >
+                                        ACCESS DIGITAL RECORD ↗
+                                    </a>
                                 )}
 
                             </div>
-
-                            {voucher?.voucher_token && (
-
-                                <div
-                                    style={{
-                                        marginTop:
-                                            8,
-                                        fontSize:
-                                            8,
-                                        color:
-                                            "rgba(255,255,255,0.35)",
-                                        wordBreak:
-                                            "break-all",
-                                    }}
-                                >
-                                    TOKEN:{" "}
-                                    {
-                                        voucher.voucher_token
-                                    }
-                                </div>
-
-                            )}
-
-                        </div>
-
+                        </>
                     )}
 
-                    {/* ==================================================
-                        FOOTER
-                       ================================================== */}
+                    {/* WATERMARK */}
 
-                    <div
-                        style={{
-                            marginTop:
-                                sectionSpacing,
-                            textAlign:
-                                "center",
-                            color:
-                                mutedTextColor,
-                            fontSize:
-                                9,
-                        }}
-                    >
-                        Powered by RuachAgent AI
+                    {watermarkUrl && (
+                        <div className="matrix-watermark">
+                            <img
+                                src={watermarkUrl}
+                                alt=""
+                            />
+                        </div>
+                    )}
+
+                    {/* FOOTER */}
+
+                    <div className="matrix-footer">
+
+                        <div className="matrix-footer-line">
+                            <span></span>
+                            <span>END OF TRANSACTION DATA</span>
+                            <span></span>
+                        </div>
+
+                        <div className="matrix-footer-message">
+                            TRANSACTION SUCCESSFULLY RECORDED
+                        </div>
+
+                        <div className="matrix-footer-code">
+                            {receiptId || "DIGITAL RECEIPT"}
+                        </div>
+
+                        <div className="matrix-footer-decoration">
+                            <span>01</span>
+                            <span>10</span>
+                            <span>11</span>
+                            <span>00</span>
+                            <span>01</span>
+                        </div>
+
                     </div>
 
+                    {/* BOTTOM BORDER */}
+
+                    <div className="matrix-bottom-edge"></div>
+
                 </div>
+
+                {/* DOWNLOAD BUTTON */}
+
+                <button
+                    type="button"
+                    className="matrix-download-button"
+                    onClick={handleDownload}
+                >
+                    <span className="matrix-download-icon">↓</span>
+                    DOWNLOAD DIGITAL RECEIPT
+                    <span className="matrix-button-arrow">↗</span>
+                </button>
 
             </div>
-
-            {/* ========================================================
-                DOWNLOAD BUTTON
-               ======================================================== */}
-
-            {showDownloadButton && (
-
-                <div
-                    className="matrix-receipt-download"
-                    style={{
-                        marginTop:
-                            18,
-                        textAlign:
-                            "center",
-                    }}
-                >
-
-                    <a
-                        href="#download"
-                        onClick={
-                            handleDownload
-                        }
-                        style={{
-                            display:
-                                "block",
-                            background:
-                                `linear-gradient(
-                                    90deg,
-                                    ${primaryColor},
-                                    ${secondaryColor}
-                                )`,
-                            color:
-                                "#041014",
-                            textDecoration:
-                                "none",
-                            padding:
-                                14,
-                            borderRadius:
-                                14,
-                            fontSize:
-                                11,
-                            fontWeight:
-                                900,
-                            letterSpacing:
-                                "0.7px",
-                            textTransform:
-                                "uppercase",
-                            boxShadow:
-                                `0 10px 28px ${primaryColor}38`,
-                        }}
-                    >
-                        Download Official Invoice PDF
-                    </a>
-
-                </div>
-
-            )}
 
         </div>
     );

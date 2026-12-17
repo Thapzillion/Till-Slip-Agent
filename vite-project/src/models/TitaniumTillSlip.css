@@ -1,751 +1,1070 @@
-/* ============================================================
+/* ================================================================
    TITANIUM TILL SLIP
-   Premium brushed titanium / graphite / chrome visual system
-   ============================================================ */
+   PREMIUM SILVER / DIAMOND DESIGN
+   ================================================================ */
 
-:root {
-    --titanium-white: #f5f7f9;
-    --titanium-silver: #d5dbe0;
-    --titanium-light: #aeb7bf;
-    --titanium-mid: #727c85;
-    --titanium-dark: #252b31;
-    --titanium-graphite: #111519;
-    --titanium-black: #050709;
-    --titanium-line: rgba(210, 220, 229, 0.25);
-    --titanium-glow: rgba(202, 218, 232, 0.17);
+.titanium-slip-wrapper {
+    --titanium-white: #ffffff;
+    --titanium-silver: #e8edf2;
+    --titanium-light: #cbd4df;
+    --titanium-mid: #9ba8b7;
+    --titanium-dark: #4c5969;
+    --titanium-black: #111820;
+    --titanium-blue: #8ed9ff;
+
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    margin: 30px auto;
+    padding: 18px;
+    isolation: isolate;
+    font-family: "Inter", "Segoe UI", sans-serif;
 }
 
-/* ============================================================
-   GLOBAL RECEIPT FOUNDATION
-   ============================================================ */
+/* ================================================================
+   AMBIENT LIGHT
+   ================================================================ */
+
+.titanium-slip-ambient-light {
+    position: absolute;
+    inset: 5%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(ellipse,
+            rgba(177, 207, 234, 0.28),
+            transparent 70%);
+    filter: blur(45px);
+    animation: titaniumAmbient 6s ease-in-out infinite alternate;
+}
+
+@keyframes titaniumAmbient {
+    from {
+        transform: scale(0.9);
+        opacity: 0.45;
+    }
+
+    to {
+        transform: scale(1.12);
+        opacity: 0.9;
+    }
+}
+
+/* ================================================================
+   MAIN RECEIPT
+   ================================================================ */
 
 .titanium-receipt {
+    position: relative;
+    overflow: hidden;
     isolation: isolate;
-    color: var(--titanium-white) !important;
-    border-radius: 12px !important;
-    border: 1px solid #c4cbd1 !important;
-
-    background:
-        linear-gradient(125deg,
-            rgba(255, 255, 255, 0.09),
-            transparent 18%,
-            transparent 72%,
-            rgba(230, 239, 246, 0.07)),
-        repeating-linear-gradient(0deg,
-            rgba(255, 255, 255, 0.014) 0px,
-            rgba(255, 255, 255, 0.014) 1px,
-            transparent 1px,
-            transparent 3px),
-        linear-gradient(145deg,
-            #707980 0%,
-            #252b30 12%,
-            #0d1013 34%,
-            #242a30 58%,
-            #0b0e11 82%,
-            #656d74 100%) !important;
-
-    box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.13),
-        0 0 0 4px #20262b,
-        0 0 0 5px rgba(190, 200, 209, 0.58),
-        0 25px 70px rgba(0, 0, 0, 0.68),
-        inset 0 1px 0 rgba(255, 255, 255, 0.55),
-        inset 0 -2px 0 rgba(0, 0, 0, 0.75) !important;
-
-    animation: titanium-arrive 700ms ease-out both;
-}
-
-/* Fine metallic grain overlay */
-
-.titanium-receipt::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    border-radius: inherit;
-
-    background:
-        repeating-linear-gradient(100deg,
-            transparent 0px,
-            rgba(255, 255, 255, 0.025) 1px,
-            transparent 2px,
-            transparent 5px);
-
-    opacity: 0.38;
-}
-
-/* Moving chrome reflection */
-
-.titanium-receipt::after {
-    content: "";
-    position: absolute;
-    top: -30%;
-    left: -100%;
-    width: 45%;
-    height: 160%;
-    z-index: 3;
-    pointer-events: none;
-
-    background: linear-gradient(105deg,
-            transparent 0%,
-            rgba(255, 255, 255, 0.025) 35%,
-            rgba(255, 255, 255, 0.09) 50%,
-            rgba(255, 255, 255, 0.025) 65%,
-            transparent 100%);
-
-    transform: skewX(-15deg);
-    animation: titanium-reflection 9s ease-in-out 1.2s infinite;
-}
-
-.titanium-receipt,
-.titanium-receipt * {
-    box-sizing: border-box;
-}
-
-.titanium-receipt img {
-    max-width: 100%;
-}
-
-/* ============================================================
-   RECEIPT HEADER
-   ============================================================ */
-
-.titanium-receipt>div:nth-child(2)>div:first-child {
-    position: relative;
-    overflow: hidden;
-    border-radius: 5px;
-    border-color: #929ba3 !important;
-
-    background:
-        linear-gradient(180deg,
-            #40484f 0%,
-            #111519 42%,
-            #292f35 100%) !important;
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.28),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.8),
-        0 3px 8px rgba(0, 0, 0, 0.24);
-}
-
-/* Business identity panel */
-
-.titanium-receipt header {
-    position: relative;
-    overflow: hidden;
-    border-radius: 5px;
-
-    background:
-        radial-gradient(ellipse at 50% 0%,
-            rgba(218, 229, 238, 0.13),
-            transparent 65%),
-        linear-gradient(145deg,
-            #30373d,
-            #101316 52%,
-            #292f35) !important;
-
-    border-color: #929ba3 !important;
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.35),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.9),
-        0 5px 15px rgba(0, 0, 0, 0.22);
-}
-
-.titanium-receipt header::after {
-    content: "";
-    display: block;
-    width: 68px;
-    height: 2px;
-    margin: 18px auto 0;
-
-    background: linear-gradient(90deg,
-            transparent,
-            #dfe6ec,
-            #8e9aa4,
-            transparent);
-
-    box-shadow: 0 0 12px rgba(225, 235, 244, 0.24);
-}
-
-.titanium-receipt header img {
-    filter:
-        grayscale(1) contrast(1.13) drop-shadow(0 5px 8px rgba(0, 0, 0, 0.65)) !important;
-    transition: filter 250ms ease, transform 250ms ease;
-}
-
-.titanium-receipt header img:hover {
-    filter:
-        grayscale(0.65) contrast(1.15) drop-shadow(0 0 12px rgba(215, 228, 239, 0.25)) !important;
-}
-
-.titanium-receipt header h1 {
-    color: #f7f9fa !important;
-    text-shadow:
-        0 1px 0 #a8b0b7,
-        0 2px 0 #626b73,
-        0 4px 0 #30363b,
-        0 8px 16px rgba(0, 0, 0, 0.9) !important;
-
-    overflow-wrap: anywhere;
-}
-
-.titanium-receipt header>div {
-    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
-}
-
-/* Titanium Edition badge */
-
-.titanium-receipt header>div:last-of-type {
-    border-radius: 3px;
-    border-color: #9da6ae !important;
-
-    background: linear-gradient(180deg,
-            #5c656d,
-            #252b30 48%,
-            #15191d) !important;
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.32),
-        0 3px 8px rgba(0, 0, 0, 0.4);
-}
-
-/* ============================================================
-   TRANSACTION STATUS PANEL
-   ============================================================ */
-
-.titanium-receipt section {
-    position: relative;
-    border-radius: 4px;
-}
-
-.titanium-receipt section[style*="justify-content"] {
-    background:
-        linear-gradient(105deg,
-            #353c42,
-            #15191d 45%,
-            #292f35) !important;
-
-    border-color: #737d86 !important;
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.19),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.85);
-}
-
-.titanium-receipt section[style*="justify-content"]>div:first-child {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    text-shadow: 0 1px 5px rgba(255, 255, 255, 0.12);
-}
-
-.titanium-receipt section[style*="justify-content"]>div:last-child {
-    font-variant-numeric: tabular-nums;
-}
-
-/* ============================================================
-   BUSINESS DETAILS
-   ============================================================ */
-
-.titanium-receipt section[style*="align-items: center"] {
+    color: #26313e;
     background:
         linear-gradient(135deg,
-            rgba(79, 88, 96, 0.88),
-            rgba(18, 22, 26, 0.98) 55%,
-            rgba(47, 54, 61, 0.92)) !important;
+            #ffffff 0%,
+            #f0f3f7 20%,
+            #ffffff 40%,
+            #dce3eb 55%,
+            #f9fbfd 72%,
+            #e5eaf0 100%);
 
-    border-color: #69737c !important;
-}
-
-.titanium-receipt section[style*="align-items: center"] img {
-    object-fit: contain;
-}
-
-.titanium-receipt section[style*="align-items: center"]>div {
-    overflow-wrap: anywhere;
-}
-
-/* ============================================================
-   PURCHASED ITEMS
-   ============================================================ */
-
-.titanium-receipt h2 {
-    color: #e7ebef !important;
-    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
-}
-
-.titanium-receipt h2:first-letter {
-    color: #fff;
-}
-
-.titanium-receipt .titanium-item {
-    border-bottom-color: rgba(190, 202, 213, 0.24) !important;
-
-    background:
-        linear-gradient(90deg,
-            rgba(255, 255, 255, 0.018),
-            transparent 40%,
-            rgba(255, 255, 255, 0.012));
-
-    transition:
-        background 200ms ease,
-        border-color 200ms ease;
-}
-
-.titanium-receipt .titanium-item:hover {
-    background:
-        linear-gradient(90deg,
-            rgba(220, 230, 239, 0.07),
-            rgba(255, 255, 255, 0.012));
-    border-bottom-color: rgba(220, 230, 239, 0.5) !important;
-}
-
-/* Item image display */
-
-.titanium-receipt .titanium-item>div>div:first-child {
-    border-color: #68747e !important;
-
-    background:
-        radial-gradient(ellipse at center,
-            rgba(174, 190, 203, 0.13),
-            transparent 68%),
-        linear-gradient(145deg,
-            #30383f,
-            #101417) !important;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 9px;
 
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.13),
-        inset 0 0 20px rgba(0, 0, 0, 0.6);
+        0 25px 70px rgba(0, 0, 0, 0.22),
+        0 5px 18px rgba(87, 110, 135, 0.16),
+        inset 0 0 0 1px rgba(147, 163, 181, 0.35),
+        inset 0 0 35px rgba(255, 255, 255, 0.75);
+
+    animation: titaniumReceiptAppear 0.85s cubic-bezier(0.16,
+            1,
+            0.3,
+            1) both;
 }
 
-.titanium-receipt .titanium-item img {
-    transition: transform 250ms ease, filter 250ms ease;
-}
-
-.titanium-receipt .titanium-item:hover img {
-    transform: scale(1.035);
-    filter: grayscale(0.65) contrast(1.1) !important;
-}
-
-/* Item names and prices */
-
-.titanium-receipt .titanium-item>div>div:last-child {
-    min-width: 0;
-}
-
-.titanium-receipt .titanium-item>div>div:last-child>div:first-child {
-    color: #f0f3f6 !important;
-    font-weight: 600;
-}
-
-.titanium-receipt .titanium-item>div>div:last-child>div:last-child {
-    color: #f3f6f8;
-    font-variant-numeric: tabular-nums;
-}
-
-
-/* ============================================================
-   TOTAL DUE PANEL
-   ============================================================ */
-
-.titanium-receipt section[style*="border: 2px solid"] {
-    border-color: #b7c0c7 !important;
-    border-radius: 5px;
-
-    background:
-        linear-gradient(110deg,
-            #68727a 0%,
-            #262d33 18%,
-            #111519 52%,
-            #414950 100%) !important;
-
-    box-shadow:
-        inset 0 0 0 2px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.42),
-        0 5px 15px rgba(0, 0, 0, 0.26);
-}
-
-.titanium-receipt section[style*="border: 2px solid"]>div {
-    font-variant-numeric: tabular-nums;
-}
-
-.titanium-receipt section[style*="border: 2px solid"]>div>span:last-child {
-    color: #fff !important;
-
-    text-shadow:
-        0 1px 0 #8b949c,
-        0 3px 0 #3e454b,
-        0 6px 12px rgba(0, 0, 0, 0.8);
-}
-
-/* ============================================================
-   VOUCHER PANEL
-   ============================================================ */
-
-.titanium-receipt section[style*="grid-template-columns"] {
-    border-color: #7c8790 !important;
-}
-
-.titanium-receipt section[style*="grid-template-columns"] img {
-    border-radius: 2px;
-}
-
-/* QR code must remain sharp and scannable */
-
-.titanium-receipt img[alt="Voucher QR code"] {
-    image-rendering: auto;
-    filter: none !important;
-    background: #fff !important;
-    border-radius: 0 !important;
-}
-
-.titanium-receipt section[style*="grid-template-columns"]>div {
-    min-width: 0;
-}
-
-.titanium-receipt section[style*="grid-template-columns"]>div:first-child {
-    transition: transform 200ms ease, box-shadow 200ms ease;
-}
-
-.titanium-receipt section[style*="grid-template-columns"]>div:first-child:hover {
-    transform: translateY(-2px);
-
-    box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.45),
-        0 0 12px rgba(220, 230, 240, 0.12);
-}
-
-/* ============================================================
-   DOWNLOAD BUTTON
-   ============================================================ */
-
-.titanium-receipt .titanium-download {
-    position: relative;
-    overflow: hidden;
-
-    border: 1px solid #d1d8de !important;
-    border-radius: 4px !important;
-
-    background:
-        linear-gradient(180deg,
-            #7c858d 0%,
-            #414950 16%,
-            #1a1f24 50%,
-            #3b4249 84%,
-            #626c75 100%) !important;
-
-    color: #f8fafc !important;
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.4),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.85),
-        0 5px 15px rgba(0, 0, 0, 0.38) !important;
-
-    letter-spacing: 1.3px;
-}
-
-.titanium-receipt .titanium-download::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -120%;
-    width: 80%;
-    height: 100%;
-
-    background: linear-gradient(105deg,
-            transparent,
-            rgba(255, 255, 255, 0.15),
-            transparent);
-
-    transform: skewX(-20deg);
-    transition: left 550ms ease;
-}
-
-.titanium-receipt .titanium-download:hover::before {
-    left: 140%;
-}
-
-.titanium-receipt .titanium-download:hover {
-    border-color: #f4f7fa !important;
-
-    background:
-        linear-gradient(180deg,
-            #909ba4,
-            #454d55 25%,
-            #252b31 65%,
-            #626c75) !important;
-
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.5),
-        0 0 18px rgba(218, 229, 238, 0.17),
-        0 7px 20px rgba(0, 0, 0, 0.4) !important;
-
-    transform: translateY(-1px);
-}
-
-.titanium-receipt .titanium-download:active {
-    transform: translateY(1px);
-}
-
-/* ============================================================
-   FOOTER
-   ============================================================ */
-
-.titanium-receipt footer {
-    border-top: 1px solid rgba(190, 202, 213, 0.2);
-    margin-top: 16px;
-    color: #b8c0c7 !important;
-    letter-spacing: 2px;
-    text-shadow: 0 2px 4px #000;
-}
-
-/* ============================================================
-   RECEIPT WATERMARK
-   ============================================================ */
-
-.titanium-receipt>div:first-child img {
-    filter: grayscale(1) contrast(1.1);
-    mix-blend-mode: screen;
-}
-
-/* ============================================================
-   PAGE BACKGROUND
-   ============================================================ */
-
-.titanium-page {
-    min-height: 100vh;
-
-    background:
-        radial-gradient(ellipse at 50% 0%,
-            rgba(126, 143, 158, 0.14),
-            transparent 48%),
-        radial-gradient(ellipse at 50% 100%,
-            rgba(73, 85, 97, 0.12),
-            transparent 55%),
-        #050709 !important;
-}
-
-
-/* ============================================================
-   CLEAN TITANIUM RECEIPT ITEMS
-   Full-width text without image boxes or compressed columns
-   ============================================================ */
-
-.titanium-receipt .titanium-items-list {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    min-width: 0;
-}
-
-.titanium-receipt .titanium-item {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 20px !important;
-
-    width: 100%;
-    min-width: 0;
-    padding: 19px 4px !important;
-
-    border-bottom: 1px solid rgba(190, 202, 213, 0.24) !important;
-
-    background: transparent !important;
-    transition: background 200ms ease;
-}
-
-.titanium-receipt .titanium-item:hover {
-    background: rgba(210, 222, 233, 0.035) !important;
-}
-
-.titanium-receipt .titanium-item-details {
-    flex: 1 1 auto;
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
-
-.titanium-receipt .titanium-item-name {
-    color: #f0f3f6;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.8;
-    overflow-wrap: anywhere;
-}
-
-.titanium-receipt .titanium-item-unit-price,
-.titanium-receipt .titanium-item-sku {
-    margin-top: 4px;
-    color: #aeb8c1;
-    font-size: 11px;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-}
-
-.titanium-receipt .titanium-item-price {
-    flex: 0 0 auto;
-    max-width: 45%;
-    color: #f5f7f9;
-    font-size: 15px;
-    font-weight: 800;
-    line-height: 1.7;
-    text-align: right;
-    overflow-wrap: anywhere;
-    font-variant-numeric: tabular-nums;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
-}
-
-@media (max-width: 360px) {
-    .titanium-receipt .titanium-item {
-        gap: 10px !important;
-    }
-
-    .titanium-receipt .titanium-item-name {
-        font-size: 12px;
-    }
-
-    .titanium-receipt .titanium-item-price {
-        font-size: 13px;
-        max-width: 42%;
-    }
-}
-
-
-/* ============================================================
-   ANIMATIONS
-   ============================================================ */
-
-@keyframes titanium-arrive {
+@keyframes titaniumReceiptAppear {
     from {
         opacity: 0;
-        transform: translateY(12px) scale(0.99);
-        filter: brightness(0.8);
+        transform: translateY(28px) scale(0.97);
     }
 
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
-        filter: brightness(1);
     }
 }
 
-@keyframes titanium-reflection {
+/* ================================================================
+   METALLIC REFLECTION
+   ================================================================ */
+
+.titanium-receipt::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+
+    background: linear-gradient(115deg,
+            transparent 20%,
+            rgba(255, 255, 255, 0.48) 43%,
+            transparent 53%);
+
+    transform: translateX(-120%);
+    animation: titaniumSurfaceShine 7s ease-in-out infinite;
+}
+
+@keyframes titaniumSurfaceShine {
 
     0%,
-    12% {
-        left: -100%;
+    65% {
+        transform: translateX(-120%);
     }
 
-    42%,
     100% {
-        left: 160%;
+        transform: translateX(120%);
     }
 }
 
-/* ============================================================
-   RESPONSIVE LAYOUT
-   ============================================================ */
+/* ================================================================
+   DIAMOND CORNERS
+   ================================================================ */
 
-@media (min-width: 600px) {
-    .titanium-receipt {
-        border-radius: 9px !important;
+.titanium-corner {
+    position: absolute;
+    z-index: 6;
+    width: 17px;
+    height: 17px;
+    border-color: #8b9bad;
+    border-style: solid;
+    pointer-events: none;
+}
+
+.titanium-corner-tl {
+    top: 9px;
+    left: 9px;
+    border-width: 1px 0 0 1px;
+}
+
+.titanium-corner-tr {
+    top: 9px;
+    right: 9px;
+    border-width: 1px 1px 0 0;
+}
+
+.titanium-corner-bl {
+    bottom: 9px;
+    left: 9px;
+    border-width: 0 0 1px 1px;
+}
+
+.titanium-corner-br {
+    bottom: 9px;
+    right: 9px;
+    border-width: 0 1px 1px 0;
+}
+
+/* ================================================================
+   HEADER
+   ================================================================ */
+
+.titanium-header {
+    position: relative;
+    overflow: hidden;
+    padding: 43px 25px 30px;
+    text-align: center;
+
+    background:
+        linear-gradient(135deg,
+            #ffffff 0%,
+            #dce3eb 22%,
+            #f8fafc 45%,
+            #b8c4d2 70%,
+            #f5f8fb 100%);
+
+    border-bottom: 1px solid #aebac8;
+    box-shadow:
+        inset 0 -1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.titanium-header-shine {
+    position: absolute;
+    top: -80%;
+    left: -40%;
+    width: 180%;
+    height: 150%;
+
+    background: linear-gradient(110deg,
+            transparent 35%,
+            rgba(255, 255, 255, 0.6) 48%,
+            transparent 60%);
+
+    transform: rotate(-15deg);
+    animation: titaniumHeaderShine 6s infinite;
+}
+
+@keyframes titaniumHeaderShine {
+
+    0%,
+    55% {
+        left: -120%;
     }
 
-    .titanium-receipt .titanium-item {
-        padding-top: 20px !important;
-        padding-bottom: 20px !important;
+    100% {
+        left: 120%;
     }
 }
 
-@media (max-width: 420px) {
-    .titanium-receipt {
-        padding: 12px !important;
+/* ================================================================
+   DIAMOND EMBLEM
+   ================================================================ */
+
+.titanium-header-emblem {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 17px;
+}
+
+.titanium-diamond-outer {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    transform: rotate(45deg);
+
+    background: linear-gradient(135deg,
+            #ffffff,
+            #9caec1,
+            #fefefe,
+            #8798aa);
+
+    border: 1px solid #8d9eaf;
+
+    box-shadow:
+        0 5px 18px rgba(64, 80, 100, 0.25),
+        inset 0 0 12px rgba(255, 255, 255, 0.95);
+
+    animation: titaniumDiamondFloat 4s ease-in-out infinite;
+}
+
+.titanium-diamond-inner {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(145deg,
+            #ffffff,
+            #d8e4f0,
+            #ffffff);
+
+    border: 1px solid rgba(115, 139, 162, 0.5);
+}
+
+.titanium-diamond-inner span {
+    color: #71869d;
+    font-size: 35px;
+    line-height: 1;
+    transform: rotate(-45deg);
+    text-shadow: 0 1px 5px white;
+}
+
+@keyframes titaniumDiamondFloat {
+
+    0%,
+    100% {
+        transform: rotate(45deg) translateY(0);
     }
 
-    .titanium-receipt header {
-        padding: 20px 8px !important;
-    }
-
-    .titanium-receipt section {
-        padding-left: 10px !important;
-        padding-right: 10px !important;
-    }
-
-    .titanium-receipt .titanium-download {
-        font-size: 10px !important;
-        letter-spacing: 0.7px !important;
-    }
-
-    .titanium-receipt footer {
-        font-size: 8px !important;
-        letter-spacing: 1px !important;
+    50% {
+        transform: rotate(45deg) translateY(-5px);
     }
 }
 
-/* ============================================================
+/* ================================================================
+   BUSINESS LOGO
+   ================================================================ */
+
+.titanium-business-logo {
+    position: relative;
+    z-index: 2;
+    margin: 18px auto;
+    max-width: 150px;
+}
+
+.titanium-business-logo img {
+    display: block;
+    max-width: 100%;
+    max-height: 90px;
+    margin: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 5px rgba(30, 45, 60, 0.15));
+}
+
+/* ================================================================
+   BUSINESS INFORMATION
+   ================================================================ */
+
+.titanium-business-information {
+    position: relative;
+    z-index: 2;
+}
+
+.titanium-business-information h2 {
+    margin: 12px 0 5px;
+    color: #263747;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    overflow-wrap: anywhere;
+}
+
+.titanium-business-information p {
+    margin: 5px 0;
+    color: #657486;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.titanium-header-line {
+    position: relative;
+    width: 70%;
+    height: 1px;
+    margin: 22px auto;
+    background: linear-gradient(90deg,
+            transparent,
+            #8799ad,
+            #ffffff,
+            #8799ad,
+            transparent);
+}
+
+/* ================================================================
+   RECEIPT HEADING
+   ================================================================ */
+
+.titanium-receipt-heading {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    color: #34475b;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.titanium-heading-symbol {
+    color: #7b91a8;
+    font-size: 19px;
+}
+
+.titanium-header-subtitle {
+    position: relative;
+    z-index: 2;
+    margin-top: 9px;
+    color: #8291a1;
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+/* ================================================================
+   TRANSACTION DETAILS
+   ================================================================ */
+
+.titanium-transaction-details {
+    padding: 23px 25px;
+    border-bottom: 1px solid rgba(128, 148, 169, 0.3);
+    background: rgba(255, 255, 255, 0.34);
+}
+
+.titanium-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 7px 0;
+    border-bottom: 1px dashed rgba(123, 143, 164, 0.28);
+}
+
+.titanium-detail-row:last-child {
+    border-bottom: none;
+}
+
+.titanium-detail-row span {
+    flex-shrink: 0;
+    color: #8491a0;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.titanium-detail-row strong {
+    color: #354455;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* ================================================================
+   SECTION HEADINGS
+   ================================================================ */
+
+.titanium-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.titanium-section-heading>span {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+
+    color: #ffffff;
+    background: linear-gradient(145deg,
+            #9eafc1,
+            #596d82);
+
+    font-size: 9px;
+    font-weight: 800;
+    border-radius: 5px;
+    box-shadow: 0 3px 8px rgba(70, 90, 112, 0.2);
+}
+
+.titanium-section-heading h3 {
+    margin: 0;
+    color: #3b4d60;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.titanium-section-heading>div {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg,
+            #aab8c7,
+            transparent);
+}
+
+/* ================================================================
+   ITEMS SECTION
+   ================================================================ */
+
+.titanium-items-section {
+    position: relative;
+    z-index: 1;
+    padding: 27px 25px;
+}
+
+.titanium-items-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40px minmax(75px, auto);
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 0;
+
+    color: #718196;
+    border-top: 1px solid #bdc9d5;
+    border-bottom: 1px solid #bdc9d5;
+
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.titanium-items-header span:nth-child(2) {
+    text-align: center;
+}
+
+.titanium-items-header span:last-child {
+    text-align: right;
+}
+
+.titanium-items-list {
+    position: relative;
+}
+
+.titanium-item-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40px minmax(75px, auto);
+    gap: 10px;
+    align-items: center;
+
+    padding: 14px 0;
+
+    border-bottom: 1px dashed rgba(122, 143, 164, 0.3);
+
+    animation: titaniumItemAppear 0.5s ease both;
+}
+
+.titanium-item-row:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.titanium-item-row:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+.titanium-item-row:nth-child(4) {
+    animation-delay: 0.24s;
+}
+
+@keyframes titaniumItemAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-9px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.titanium-item-description {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.titanium-item-name {
+    color: #344456;
+    font-size: 11px;
+    font-weight: 750;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.titanium-item-unit-price {
+    color: #8290a0;
+    font-size: 9px;
+}
+
+.titanium-item-quantity {
+    color: #64758a;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.titanium-item-amount {
+    color: #35475b;
+    font-size: 10px;
+    font-weight: 850;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.titanium-empty-items {
+    padding: 24px 5px;
+    color: #8492a2;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* ================================================================
+   FINANCIAL SUMMARY
+   ================================================================ */
+
+.titanium-financial-section {
+    padding: 24px 25px 28px;
+    border-top: 1px solid rgba(129, 149, 170, 0.28);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.titanium-financial-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+}
+
+.titanium-financial-row span {
+    color: #778698;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.titanium-financial-row strong {
+    color: #3c4e60;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.titanium-discount-row strong {
+    color: #568c79;
+}
+
+/* ================================================================
+   PREMIUM TOTAL PANEL
+   ================================================================ */
+
+.titanium-total-panel {
+    position: relative;
+    overflow: hidden;
+    margin-top: 19px;
+    padding: 23px 20px;
+
+    text-align: center;
+    border: 1px solid #a5b5c5;
+    border-radius: 7px;
+
+    background:
+        linear-gradient(135deg,
+            #ffffff 0%,
+            #d5dfe9 25%,
+            #fdfefe 48%,
+            #b9c7d6 75%,
+            #f9fbfd 100%);
+
+    box-shadow:
+        0 7px 18px rgba(78, 98, 121, 0.13),
+        inset 0 1px 0 #ffffff,
+        inset 0 -1px 0 rgba(117, 138, 160, 0.25);
+}
+
+.titanium-total-label {
+    position: relative;
+    z-index: 1;
+    color: #718297;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.titanium-total-value {
+    position: relative;
+    z-index: 1;
+    margin-top: 12px;
+
+    color: #25394f;
+    font-size: clamp(22px, 6vw, 32px);
+    font-weight: 900;
+    letter-spacing: 0.5px;
+
+    text-shadow:
+        0 1px 0 #ffffff,
+        0 2px 5px rgba(65, 85, 108, 0.15);
+
+    overflow-wrap: anywhere;
+}
+
+.titanium-total-reflection {
+    position: absolute;
+    top: -50%;
+    left: -30%;
+    width: 150%;
+    height: 150%;
+
+    background: linear-gradient(110deg,
+            transparent 40%,
+            rgba(255, 255, 255, 0.7) 50%,
+            transparent 60%);
+
+    transform: rotate(-15deg);
+    animation: titaniumTotalShine 5s infinite;
+}
+
+@keyframes titaniumTotalShine {
+
+    0%,
+    65% {
+        transform: translateX(-80%) rotate(-15deg);
+    }
+
+    100% {
+        transform: translateX(100%) rotate(-15deg);
+    }
+}
+
+/* ================================================================
+   VOUCHER
+   ================================================================ */
+
+.titanium-voucher-section {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 0 25px 25px;
+    padding: 15px;
+
+    border: 1px solid rgba(143, 160, 180, 0.5);
+    border-radius: 7px;
+
+    background: linear-gradient(120deg,
+            rgba(255, 255, 255, 0.8),
+            rgba(215, 225, 236, 0.65));
+}
+
+.titanium-voucher-icon {
+    display: grid;
+    place-items: center;
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+
+    color: #637d99;
+    background: linear-gradient(145deg, #ffffff, #c8d5e3);
+
+    border: 1px solid #a7b8c9;
+    border-radius: 7px;
+    font-size: 22px;
+}
+
+.titanium-voucher-information {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.titanium-voucher-information strong {
+    color: #40556c;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.titanium-voucher-information span {
+    color: #647b94;
+    font-size: 10px;
+}
+
+.titanium-voucher-information small {
+    color: #8897a7;
+    font-size: 9px;
+}
+
+.titanium-voucher-status {
+    flex-shrink: 0;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.titanium-voucher-valid {
+    color: #4c9175;
+}
+
+.titanium-voucher-expired {
+    color: #b46d72;
+}
+
+/* ================================================================
+   WATERMARK
+   ================================================================ */
+
+.titanium-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+
+    width: 65%;
+    max-width: 300px;
+
+    opacity: 0.045;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.titanium-watermark img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* ================================================================
+   QR CODE
+   ================================================================ */
+
+.titanium-qr-section {
+    position: relative;
+    z-index: 1;
+    padding: 25px;
+    text-align: center;
+
+    border-top: 1px solid rgba(125, 147, 169, 0.3);
+}
+
+.titanium-qr-frame {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 11px;
+    margin: 5px auto 10px;
+
+    border: 1px solid #a7b8c8;
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 5px 18px rgba(74, 95, 119, 0.13),
+        inset 0 0 0 4px #f1f5f9;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.titanium-qr-frame:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(74, 95, 119, 0.2);
+}
+
+.titanium-qr-frame img {
+    display: block;
+    width: 125px;
+    height: 125px;
+    object-fit: contain;
+}
+
+.titanium-qr-section>p {
+    color: #8291a2;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.titanium-checkout-link {
+    display: inline-block;
+    margin: 10px auto;
+    padding: 11px 18px;
+
+    color: #ffffff;
+    background: linear-gradient(135deg, #788ca2, #3c536d);
+
+    border-radius: 5px;
+    text-decoration: none;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+
+.titanium-footer {
+    position: relative;
+    overflow: hidden;
+    padding: 30px 20px 28px;
+    text-align: center;
+
+    background: linear-gradient(145deg,
+            #e7edf3,
+            #ffffff,
+            #c9d4df);
+
+    border-top: 1px solid #afbdcb;
+}
+
+.titanium-footer-diamond {
+    color: #7e94aa;
+    font-size: 27px;
+    animation: titaniumFooterGlow 3s ease-in-out infinite;
+}
+
+@keyframes titaniumFooterGlow {
+
+    0%,
+    100% {
+        opacity: 0.65;
+        text-shadow: 0 0 0 transparent;
+    }
+
+    50% {
+        opacity: 1;
+        text-shadow: 0 0 12px rgba(132, 177, 217, 0.7);
+    }
+}
+
+.titanium-footer-message {
+    margin-top: 7px;
+    color: #354b62;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.titanium-footer-submessage {
+    margin-top: 9px;
+    color: #8291a2;
+    font-size: 8px;
+    letter-spacing: 1.8px;
+}
+
+.titanium-footer-line {
+    width: 45%;
+    height: 1px;
+    margin: 19px auto;
+
+    background: linear-gradient(90deg,
+            transparent,
+            #94a7bb,
+            transparent);
+}
+
+.titanium-footer-signature {
+    color: #718398;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+/* ================================================================
+   DOWNLOAD BUTTON
+   ================================================================ */
+
+.titanium-download-button {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    width: 100%;
+    margin-top: 19px;
+    padding: 16px 20px;
+
+    color: #ffffff;
+
+    background: linear-gradient(120deg,
+            #52677e,
+            #91a5b9,
+            #52677e);
+
+    background-size: 200% 100%;
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 7px;
+
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 20px rgba(56, 75, 96, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background-position 0.5s ease;
+}
+
+.titanium-download-button:hover {
+    transform: translateY(-3px);
+    background-position: 100% 0;
+
+    box-shadow:
+        0 12px 27px rgba(56, 75, 96, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.titanium-download-button:active {
+    transform: scale(0.98);
+}
+
+.titanium-download-icon {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.titanium-download-arrow {
+    font-size: 14px;
+}
+
+/* ================================================================
+   RESPONSIVE DESIGN
+   ================================================================ */
+
+@media (max-width: 480px) {
+
+    .titanium-slip-wrapper {
+        padding: 10px;
+        margin: 15px auto;
+    }
+
+    .titanium-header {
+        padding: 37px 18px 25px;
+    }
+
+    .titanium-transaction-details,
+    .titanium-items-section,
+    .titanium-financial-section,
+    .titanium-qr-section {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .titanium-business-information h2 {
+        font-size: 19px;
+    }
+
+    .titanium-receipt-heading {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .titanium-item-name {
+        font-size: 10px;
+    }
+
+    .titanium-item-amount {
+        font-size: 9px;
+    }
+
+    .titanium-detail-row strong {
+        max-width: 65%;
+        font-size: 9px;
+    }
+
+    .titanium-voucher-section {
+        margin-left: 17px;
+        margin-right: 17px;
+    }
+}
+
+/* ================================================================
    ACCESSIBILITY: REDUCED MOTION
-   ============================================================ */
+   ================================================================ */
 
 @media (prefers-reduced-motion: reduce) {
 
     .titanium-receipt,
-    .titanium-receipt::after,
-    .titanium-receipt *,
-    .titanium-receipt *::before,
-    .titanium-receipt *::after {
+    .titanium-receipt::before,
+    .titanium-header-shine,
+    .titanium-diamond-outer,
+    .titanium-slip-ambient-light,
+    .titanium-total-reflection,
+    .titanium-footer-diamond,
+    .titanium-item-row {
         animation: none !important;
+    }
+
+    .titanium-download-button,
+    .titanium-qr-frame {
         transition: none !important;
-        scroll-behavior: auto !important;
-    }
-}
-
-/* ============================================================
-   PRINT / INVOICE OUTPUT
-   ============================================================ */
-
-@media print {
-    @page {
-        margin: 8mm;
-    }
-
-    html,
-    body {
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #fff !important;
-    }
-
-    .titanium-page {
-        min-height: auto !important;
-        padding: 0 !important;
-        background: #fff !important;
-    }
-
-    .titanium-receipt {
-        width: 100% !important;
-        max-width: none !important;
-        margin: 0 !important;
-        box-shadow: none !important;
-        animation: none !important;
-
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
-
-    .titanium-receipt::after {
-        display: none !important;
-    }
-
-    .titanium-receipt .titanium-download {
-        display: none !important;
-    }
-
-    .titanium-receipt section,
-    .titanium-receipt header,
-    .titanium-receipt .titanium-item {
-        break-inside: avoid;
-        page-break-inside: avoid;
     }
 }
