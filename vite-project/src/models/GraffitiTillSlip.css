@@ -1,0 +1,870 @@
+/* ================================================================
+   GRAFFITI TILL SLIP
+   FUTURISTIC SPRAY PAINT / STREET ART DESIGN
+   ================================================================ */
+
+.graffiti-slip-wrapper {
+    --graffiti-cyan: #00f5ff;
+    --graffiti-pink: #ff168e;
+    --graffiti-purple: #a855f7;
+    --graffiti-orange: #ff8a00;
+    --graffiti-green: #b6ff00;
+    --graffiti-black: #09090e;
+
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 25px 12px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #09090e;
+    font-family: "Arial", sans-serif;
+    box-sizing: border-box;
+}
+
+.graffiti-slip-wrapper *,
+.graffiti-slip-wrapper *::before,
+.graffiti-slip-wrapper *::after {
+    box-sizing: border-box;
+}
+
+/* ================================================================
+   ANIMATED PAINT CLOUDS
+   ================================================================ */
+
+.graffiti-paint-cloud {
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: 0.20;
+    pointer-events: none;
+    z-index: -1;
+    animation: graffitiCloudFloat 9s ease-in-out infinite alternate;
+}
+
+.graffiti-cloud-one {
+    background: var(--graffiti-pink);
+    top: 5%;
+    left: -120px;
+}
+
+.graffiti-cloud-two {
+    background: var(--graffiti-cyan);
+    bottom: 10%;
+    right: -120px;
+    animation-delay: 2s;
+}
+
+.graffiti-cloud-three {
+    background: var(--graffiti-purple);
+    top: 45%;
+    left: 40%;
+    animation-delay: 4s;
+}
+
+@keyframes graffitiCloudFloat {
+    from {
+        transform: translate(0, 0) scale(0.85);
+    }
+
+    to {
+        transform: translate(35px, -30px) scale(1.2);
+    }
+}
+
+/* ================================================================
+   RECEIPT BODY
+   ================================================================ */
+
+.graffiti-receipt {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 440px;
+    padding: 27px 23px;
+    overflow: hidden;
+
+    color: #f8f8ff;
+
+    background:
+        radial-gradient(ellipse at 15% 10%,
+            rgba(255, 22, 142, 0.09),
+            transparent 38%),
+        radial-gradient(ellipse at 90% 35%,
+            rgba(0, 245, 255, 0.08),
+            transparent 35%),
+        linear-gradient(155deg,
+            #15131d,
+            #09090e 55%,
+            #12101a);
+
+    border: 1px solid rgba(255, 255, 255, 0.13);
+
+    box-shadow:
+        0 0 20px rgba(0, 245, 255, 0.12),
+        0 0 50px rgba(255, 22, 142, 0.08),
+        0 25px 80px rgba(0, 0, 0, 0.6);
+
+    clip-path: polygon(0 8px,
+            12px 0,
+            25px 5px,
+            40px 0,
+            55px 5px,
+            calc(100% - 55px) 5px,
+            calc(100% - 40px) 0,
+            calc(100% - 25px) 5px,
+            calc(100% - 12px) 0,
+            100% 8px,
+            100% calc(100% - 8px),
+            calc(100% - 12px) 100%,
+            calc(100% - 25px) calc(100% - 5px),
+            calc(100% - 40px) 100%,
+            calc(100% - 55px) calc(100% - 5px),
+            55px calc(100% - 5px),
+            40px 100%,
+            25px calc(100% - 5px),
+            12px 100%,
+            0 calc(100% - 8px));
+
+    animation: graffitiReceiptAppear 0.8s ease-out both;
+}
+
+@keyframes graffitiReceiptAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.97);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* ================================================================
+   GRAFFITI BACKGROUND ART
+   ================================================================ */
+
+.graffiti-background-art {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.graffiti-art {
+    position: absolute;
+    font-size: 65px;
+    font-weight: 900;
+    opacity: 0.10;
+    animation: graffitiArtDrift 7s ease-in-out infinite alternate;
+}
+
+.graffiti-art-one {
+    top: 17%;
+    right: -5px;
+    color: var(--graffiti-pink);
+    transform: rotate(20deg);
+}
+
+.graffiti-art-two {
+    top: 42%;
+    left: -12px;
+    color: var(--graffiti-cyan);
+    animation-delay: 1s;
+}
+
+.graffiti-art-three {
+    bottom: 23%;
+    right: 0;
+    color: var(--graffiti-orange);
+    animation-delay: 2s;
+}
+
+.graffiti-art-four {
+    bottom: 5%;
+    left: 15px;
+    color: var(--graffiti-purple);
+    animation-delay: 3s;
+}
+
+.graffiti-art-five {
+    top: 65%;
+    left: 45%;
+    color: var(--graffiti-green);
+    animation-delay: 1.5s;
+}
+
+@keyframes graffitiArtDrift {
+    from {
+        transform: rotate(-12deg) scale(0.9);
+    }
+
+    to {
+        transform: rotate(16deg) scale(1.15);
+    }
+}
+
+/* ================================================================
+   HEADER
+   ================================================================ */
+
+.graffiti-header {
+    position: relative;
+    text-align: center;
+    padding: 25px 5px 22px;
+    overflow: hidden;
+}
+
+.graffiti-header-splatter {
+    position: absolute;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    filter: blur(1px);
+    opacity: 0.24;
+    pointer-events: none;
+}
+
+.splatter-left {
+    background: var(--graffiti-pink);
+    top: -30px;
+    left: -35px;
+    box-shadow:
+        20px 35px 0 -20px var(--graffiti-pink),
+        40px 10px 0 -35px var(--graffiti-orange),
+        55px 55px 0 -25px var(--graffiti-purple);
+}
+
+.splatter-right {
+    background: var(--graffiti-cyan);
+    top: -30px;
+    right: -35px;
+    box-shadow:
+        -20px 35px 0 -20px var(--graffiti-cyan),
+        -40px 10px 0 -35px var(--graffiti-green),
+        -55px 55px 0 -25px var(--graffiti-purple);
+}
+
+.graffiti-logo-container {
+    position: relative;
+    margin-bottom: 14px;
+}
+
+.graffiti-business-logo {
+    max-width: 100px;
+    max-height: 85px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 12px rgba(0, 245, 255, 0.5));
+}
+
+.graffiti-business-name {
+    position: relative;
+    font-size: clamp(20px, 5vw, 29px);
+    font-weight: 1000;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    overflow-wrap: anywhere;
+
+    color: white;
+
+    text-shadow:
+        2px 2px 0 var(--graffiti-pink),
+        -2px -2px 0 var(--graffiti-cyan),
+        0 0 15px rgba(255, 255, 255, 0.4);
+
+    animation: graffitiTextGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes graffitiTextGlow {
+    from {
+        filter: brightness(0.95);
+    }
+
+    to {
+        filter: brightness(1.35);
+    }
+}
+
+.graffiti-business-address {
+    margin-top: 10px;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #d5d4e2;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.graffiti-business-contact {
+    margin-top: 5px;
+    font-size: 10px;
+    color: #a9faff;
+    overflow-wrap: anywhere;
+}
+
+.graffiti-neon-divider {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 22px;
+}
+
+.graffiti-neon-divider span {
+    height: 4px;
+    width: 40px;
+    border-radius: 20px;
+    transform: skewX(-25deg);
+}
+
+.graffiti-neon-divider span:nth-child(1) {
+    background: var(--graffiti-pink);
+    box-shadow: 0 0 12px var(--graffiti-pink);
+}
+
+.graffiti-neon-divider span:nth-child(2) {
+    background: var(--graffiti-cyan);
+    box-shadow: 0 0 12px var(--graffiti-cyan);
+}
+
+.graffiti-neon-divider span:nth-child(3) {
+    background: var(--graffiti-green);
+    box-shadow: 0 0 12px var(--graffiti-green);
+}
+
+/* ================================================================
+   TRANSACTION DETAILS
+   ================================================================ */
+
+.graffiti-receipt-meta {
+    padding: 15px 0;
+    border-top: 1px dashed rgba(255, 255, 255, 0.25);
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.25);
+}
+
+.graffiti-meta-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 8px 0;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.graffiti-meta-row span:first-child {
+    color: #9996a9;
+    letter-spacing: 0.7px;
+    flex-shrink: 0;
+}
+
+.graffiti-meta-row span:last-child {
+    color: #f3f3ff;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* ================================================================
+   SECTION HEADINGS
+   ================================================================ */
+
+.graffiti-section-heading {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 27px 0 18px;
+    min-height: 32px;
+}
+
+.graffiti-heading-brush {
+    position: absolute;
+    left: -8px;
+    width: 190px;
+    height: 30px;
+    background: linear-gradient(100deg,
+            var(--graffiti-pink),
+            var(--graffiti-purple),
+            transparent);
+    opacity: 0.85;
+    transform: skewX(-15deg);
+    clip-path: polygon(0 12%,
+            85% 0,
+            100% 35%,
+            92% 65%,
+            75% 100%,
+            10% 80%);
+}
+
+.graffiti-heading-text {
+    position: relative;
+    z-index: 1;
+    padding-left: 9px;
+    font-size: 11px;
+    font-weight: 1000;
+    letter-spacing: 1.6px;
+    color: white;
+}
+
+/* ================================================================
+   ITEMS TABLE
+   ================================================================ */
+
+.graffiti-items-section {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+.graffiti-items-header,
+.graffiti-item-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34px minmax(55px, auto) minmax(65px, auto);
+    gap: 5px;
+    align-items: center;
+}
+
+.graffiti-items-header {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0, 245, 255, 0.4);
+    color: var(--graffiti-cyan);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+}
+
+.graffiti-items-header span:not(:first-child),
+.graffiti-item-row>div:not(:first-child) {
+    text-align: right;
+}
+
+.graffiti-item-row {
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 10px;
+    line-height: 1.5;
+    animation: graffitiRowAppear 0.5s ease both;
+}
+
+.graffiti-item-row:nth-child(even) {
+    background: rgba(255, 255, 255, 0.018);
+}
+
+.graffiti-item-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: #f2f0fa;
+}
+
+.graffiti-item-quantity {
+    color: var(--graffiti-green);
+}
+
+.graffiti-item-price {
+    color: #bcb9ca;
+    overflow-wrap: anywhere;
+}
+
+.graffiti-item-total {
+    color: white;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+@keyframes graffitiRowAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.graffiti-empty-items {
+    min-height: 15px;
+}
+
+/* ================================================================
+   SPRAY PAINT SEPARATOR
+   ================================================================ */
+
+.graffiti-spray-separator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 22px 0;
+    overflow: hidden;
+}
+
+.graffiti-spray-separator span {
+    height: 5px;
+    flex: 1;
+    transform: skewX(-35deg);
+    border-radius: 50%;
+}
+
+.graffiti-spray-separator span:nth-child(1) {
+    background: var(--graffiti-pink);
+}
+
+.graffiti-spray-separator span:nth-child(2) {
+    background: var(--graffiti-purple);
+}
+
+.graffiti-spray-separator span:nth-child(3) {
+    background: var(--graffiti-cyan);
+}
+
+.graffiti-spray-separator span:nth-child(4) {
+    background: var(--graffiti-green);
+}
+
+.graffiti-spray-separator span:nth-child(5) {
+    background: var(--graffiti-orange);
+}
+
+/* ================================================================
+   FINANCIAL SUMMARY
+   ================================================================ */
+
+.graffiti-financial-section {
+    position: relative;
+    z-index: 1;
+    padding: 5px 0 18px;
+}
+
+.graffiti-financial-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 12px 0;
+    font-size: 11px;
+}
+
+.graffiti-financial-row span:first-child {
+    color: #aaa8b8;
+}
+
+.graffiti-financial-row span:last-child {
+    color: white;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.graffiti-voucher-status {
+    margin-top: 9px;
+    color: var(--graffiti-orange);
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.graffiti-grand-total {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 15px;
+    margin-top: 20px;
+    overflow: hidden;
+
+    background: linear-gradient(110deg,
+            rgba(255, 22, 142, 0.17),
+            rgba(168, 85, 247, 0.14),
+            rgba(0, 245, 255, 0.13));
+
+    border-left: 4px solid var(--graffiti-pink);
+    border-right: 4px solid var(--graffiti-cyan);
+
+    box-shadow:
+        0 0 15px rgba(255, 22, 142, 0.08),
+        inset 0 0 20px rgba(0, 245, 255, 0.04);
+}
+
+.graffiti-grand-total>span {
+    color: #d0ccde;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.graffiti-grand-total strong {
+    color: white;
+    font-size: 27px;
+    font-weight: 1000;
+    overflow-wrap: anywhere;
+
+    text-shadow:
+        0 0 10px var(--graffiti-cyan),
+        2px 2px 0 var(--graffiti-pink);
+
+    animation: graffitiTotalGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes graffitiTotalGlow {
+    from {
+        filter: brightness(0.9);
+    }
+
+    to {
+        filter: brightness(1.35);
+    }
+}
+
+/* ================================================================
+   WATERMARK
+   ================================================================ */
+
+.graffiti-watermark {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.055;
+}
+
+.graffiti-watermark img {
+    width: 65%;
+    max-height: 300px;
+    object-fit: contain;
+    filter: grayscale(1);
+}
+
+/* ================================================================
+   QR CODE
+   ================================================================ */
+
+.graffiti-qr-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 25px 0 20px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.graffiti-qr-frame {
+    padding: 9px;
+    background: white;
+    border: 3px solid var(--graffiti-cyan);
+    box-shadow:
+        0 0 10px var(--graffiti-cyan),
+        0 0 25px rgba(255, 22, 142, 0.3);
+}
+
+.graffiti-qr-image {
+    display: block;
+    width: 115px;
+    height: 115px;
+    object-fit: contain;
+}
+
+.graffiti-qr-placeholder {
+    width: 115px;
+    height: 115px;
+    background:
+        repeating-linear-gradient(45deg,
+            #111 0 5px,
+            white 5px 10px);
+}
+
+.graffiti-qr-caption {
+    margin-top: 14px;
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    color: var(--graffiti-cyan);
+    font-weight: 900;
+    text-align: center;
+}
+
+.graffiti-checkout-link {
+    margin-top: 12px;
+    font-size: 10px;
+    color: var(--graffiti-pink);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+
+.graffiti-footer {
+    position: relative;
+    padding: 18px 0 10px;
+    text-align: center;
+    border-top: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.graffiti-footer-splash {
+    font-size: 19px;
+    letter-spacing: 8px;
+    color: var(--graffiti-pink);
+    text-shadow: 0 0 12px var(--graffiti-pink);
+    animation: graffitiSplashPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes graffitiSplashPulse {
+    from {
+        transform: scale(0.95);
+        opacity: 0.7;
+    }
+
+    to {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+}
+
+.graffiti-footer-message {
+    margin-top: 12px;
+    color: #c5c2d0;
+    font-size: 10px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.graffiti-footer-reference {
+    margin-top: 10px;
+    font-size: 9px;
+    color: #777487;
+    letter-spacing: 1px;
+}
+
+/* ================================================================
+   DOWNLOAD BUTTON
+   ================================================================ */
+
+.graffiti-download-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+
+    border: 1px solid var(--graffiti-cyan);
+    border-radius: 5px;
+
+    background: linear-gradient(110deg,
+            #ff168e,
+            #8b35d8,
+            #00aeba);
+
+    color: white;
+    font-size: 11px;
+    font-weight: 1000;
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 12px rgba(0, 245, 255, 0.3),
+        0 0 25px rgba(255, 22, 142, 0.2);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        filter 0.3s ease;
+}
+
+.graffiti-download-button:hover {
+    transform: translateY(-3px) scale(1.015);
+    filter: brightness(1.2);
+
+    box-shadow:
+        0 0 18px rgba(0, 245, 255, 0.6),
+        0 0 35px rgba(255, 22, 142, 0.45);
+}
+
+.graffiti-download-button:active {
+    transform: scale(0.97);
+}
+
+.graffiti-download-icon {
+    font-size: 20px;
+}
+
+/* ================================================================
+   RESPONSIVE DESIGN
+   ================================================================ */
+
+@media (max-width: 480px) {
+    .graffiti-slip-wrapper {
+        padding: 12px 6px;
+    }
+
+    .graffiti-receipt {
+        padding: 22px 15px;
+    }
+
+    .graffiti-items-header,
+    .graffiti-item-row {
+        grid-template-columns: minmax(0, 1fr) 27px minmax(48px, auto) minmax(58px, auto);
+        gap: 4px;
+    }
+
+    .graffiti-items-header {
+        font-size: 8px;
+    }
+
+    .graffiti-item-row {
+        font-size: 9px;
+    }
+
+    .graffiti-grand-total strong {
+        font-size: 24px;
+    }
+}
+
+/* ================================================================
+   REDUCED MOTION ACCESSIBILITY
+   ================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .graffiti-slip-wrapper *,
+    .graffiti-slip-wrapper *::before,
+    .graffiti-slip-wrapper *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ================================================================
+   RECEIPT PRINT MODE
+   ================================================================ */
+
+@media print {
+    .graffiti-slip-wrapper {
+        background: white !important;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .graffiti-receipt {
+        box-shadow: none;
+        animation: none;
+        max-width: 100%;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .graffiti-paint-cloud,
+    .graffiti-download-button {
+        display: none !important;
+    }
+}

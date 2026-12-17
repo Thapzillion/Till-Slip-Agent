@@ -103,17 +103,19 @@
 }
 
 .classic-logo-container {
+    position: relative;
+    z-index: 1;
     margin: 24px auto 14px;
     display: flex;
     justify-content: center;
 }
 
 .classic-business-logo {
+    display: block;
     width: auto;
     max-width: 125px;
     max-height: 75px;
     object-fit: contain;
-    filter: grayscale(1) brightness(0) invert(1);
 }
 
 .classic-business-heading {
